@@ -83,7 +83,7 @@ import math, os, sys, glob, json, time, zipfile, argparse
 import xml.etree.ElementTree as ET
 from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
-from mathutils.geometry import delaunay_2d_cdt
+from mathutils.geometry import delaunay_2d_cdt, intersect_tri_tri_2d
 from bpy_extras.object_utils import world_to_camera_view
 
 PARAM_NAMES = ['CLEARANCE', 'WALL_X', 'WALL_Y', 'PLATE_T', 'INNER_FILLET', 'OUTER_CORNER_R',
@@ -501,7 +501,7 @@ def build_shell(D, holes, z_ul):
     tris = fill_plate(loop_xy, holes)
     z_top = z_ul + D['PLATE_T']
     nv = len(V_ring)
-    hole_xy = np.vstack(holes)
+    hole_xy = np.vstack(holes) if holes else np.zeros((0, 2))   # a plate without holes is allowed
     nh = len(hole_xy)
     V_top = np.c_[hole_xy, np.full(nh, z_top)]
     V_bot = np.c_[hole_xy, np.full(nh, z_ul)]
@@ -685,7 +685,18 @@ def check_mesh(me, label):
     r['euler'] = len(bm.verts) - len(bm.edges) + len(bm.faces)
     tree = BVHTree.FromBMesh(bm)
     fv = [set(v.index for v in f.verts) for f in bm.faces]
-    r['self_intersections'] = sum(1 for i, j in tree.overlap(tree) if i < j and not (fv[i] & fv[j]))
+    n_si = 0
+    for i, j in tree.overlap(tree):
+        if i < j and not (fv[i] & fv[j]):
+            # confirm in 2D: triangles whose projections are disjoint cannot meet in 3D (this clears the
+            # false hits the 3D test gives for nearly coplanar triangles on flat faces)
+            fi, fj = bm.faces[i], bm.faces[j]
+            ax = max(range(3), key=lambda k: abs(fi.normal[k]))
+            k0, k1 = [k for k in range(3) if k != ax]
+            if intersect_tri_tri_2d(*[Vector((v.co[k0], v.co[k1])) for v in fi.verts],
+                                    *[Vector((v.co[k0], v.co[k1])) for v in fj.verts]):
+                n_si += 1
+    r['self_intersections'] = n_si
     co = np.array([v.co[:] for v in bm.verts])
     r['size_mm'] = [float(x) for x in np.ptp(co, axis=0)]
     r['mass_g_petg'] = vol / 1000.0 * PETG_DENSITY
@@ -781,7 +792,7 @@ def measure(V, F, z_ul, label):
 
 
 # --------------------------------- previews ----------------------------------
-def setup_render(samples, res):
+def setup_render(samples, res, part_rgb=(0.10, 0.28, 0.55), part_rough=0.40):
     sc = bpy.context.scene
     sc.render.engine = 'CYCLES'
     sc.cycles.device = 'CPU'
@@ -825,11 +836,11 @@ def setup_render(samples, res):
         b.inputs['Base Color'].default_value = (*rgb, 1.0)
         b.inputs['Roughness'].default_value = rough
         return mat
-    return co, material('petg', (0.10, 0.28, 0.55), 0.40), material('ground', (0.55, 0.56, 0.58), 0.9)
+    return co, material('petg', part_rgb, part_rough), material('ground', (0.55, 0.56, 0.58), 0.9)
 
 
-def render_previews(parts, outdir, samples, res):
-    cam, m_part, m_ground = setup_render(samples, res)
+def render_previews(parts, outdir, samples, res, **material):
+    cam, m_part, m_ground = setup_render(samples, res, **material)
     sc = bpy.context.scene
     for o in sc.objects:                             # only the preview copies may show up
         if o.type == 'MESH':

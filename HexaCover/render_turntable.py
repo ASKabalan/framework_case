@@ -4,10 +4,12 @@
 #   blender --background --factory-startup --python HexaCover/render_turntable.py
 #   blender --background --factory-startup --python HexaCover/render_turntable.py -- \
 #           --frames 96 --samples 16 --res 960x640 --stl HexaCover/stls/FW13Pro_shell_onepiece.stl
+#   blender --background --factory-startup --python HexaCover/render_turntable.py -- \
+#           --stl FullCover/stls/FullCover_onepiece.stl --out FullCover/animation --roughness 0.7
 #
-# Run framework13pro_case.py first: this script renders the exported one-piece STL.
-# The shell stands tilted on a turntable, so one turn shows the outer face (hex plate)
-# and, half a turn later, the inside with the skirt and the snap clips.
+# Run the design's case script first: this script renders its exported one-piece STL.
+# The shell stands tilted on a turntable, so one turn shows the outer face and, half a
+# turn later, the inside with the skirt and the snap clips.
 # Output: animation/turntable.mp4 (H.264) and animation/turntable.gif, both looping.
 # -----------------------------------------------------------------------------
 import bpy
@@ -31,10 +33,12 @@ def parse_args():
     ap.add_argument('--samples', type=int, default=16)
     ap.add_argument('--res', default='960x640')
     ap.add_argument('--frame', type=int, default=None, help='render this single frame as a still and stop')
+    ap.add_argument('--roughness', type=float, default=0.28, help='PETG surface roughness (0.28 smooth PEI, ~0.7 textured PEI)')
+    ap.add_argument('--transmission', type=float, default=0.55, help='PETG translucency, 0 = opaque')
     return ap.parse_args(argv)
 
 
-def build_scene(stl, frames):
+def build_scene(stl, frames, roughness=0.28, transmission=0.55):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
     bpy.ops.wm.stl_import(filepath=stl)
@@ -63,9 +67,9 @@ def build_scene(stl, frames):
     m.use_nodes = True
     b = m.node_tree.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = (*PETG, 1.0)
-    b.inputs['Roughness'].default_value = 0.28
+    b.inputs['Roughness'].default_value = roughness
     b.inputs['IOR'].default_value = 1.57
-    b.inputs['Transmission Weight'].default_value = 0.55
+    b.inputs['Transmission Weight'].default_value = transmission
     me.materials.clear()
     me.materials.append(m)
 
@@ -145,10 +149,10 @@ def encode(frames_dir, out, n):
 def main():
     a = parse_args()
     if not os.path.exists(a.stl):
-        raise SystemExit('%s not found: run framework13pro_case.py first' % a.stl)
+        raise SystemExit('%s not found: run the case script first' % a.stl)
     res = tuple(int(x) for x in a.res.lower().split('x'))
     os.makedirs(a.out, exist_ok=True)
-    build_scene(a.stl, a.frames)
+    build_scene(a.stl, a.frames, a.roughness, a.transmission)
     setup_render(a.samples, res)
     sc = bpy.context.scene
     if a.frame is not None:

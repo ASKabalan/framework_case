@@ -152,7 +152,7 @@ The STL files are already in print orientation, outer face on the bed. The clips
 | setting | value | reason |
 |---|---|---|
 | bed surface | textured PEI, cleaned with isopropyl alcohol | gives the matte outer face. Let the sheet cool before removing the part, as PETG releases from textured PEI once cold |
-| layer height | 0.12 mm, first layer 0.20 mm | places the clip's bearing face within ±0.06 mm of the design height |
+| layer height | 0.12 mm, first layer 0.20 mm | places the clip's bearing face, 4.50 mm above the bed, within ±0.06 mm of its design height. Layers of 0.08, 0.10 or 0.16 mm also work. Layers of 0.20 mm can shift the face by 0.10 mm, the whole gap under the rim |
 | walls | 2 perimeters, Arachne wall generator | fills the 0.635 mm and 1.143 mm walls and the 1.40 mm prongs with perimeters only |
 | top and bottom | solid throughout, monotonic lines | the 1.00 mm plate prints fully solid |
 | infill | 100 %, aligned rectilinear | sparse infill shows through translucent PETG |
@@ -168,6 +168,17 @@ The STL files are already in print orientation, outer face on the bed. The clips
 | shrinkage compensation | `SHRINK_COMP_XY` in the script or the slicer's filament shrinkage, never both | see [Assumptions to confirm](#assumptions-to-confirm) |
 
 The one-piece case and the full ring need a bed of at least 299 × 233 mm. The halves measure 159.35 × 232.07 mm with their tabs and fit 256 × 256 mm beds, and 250 × 210 mm beds with the long side along X.
+
+### Ordering from a print service
+
+The one-piece case needs a printer whose bed exceeds 299 × 233 mm with a few millimetres to spare, which rules out the common 256 × 256 mm machines, so check the largest part size a service accepts. Send the STL file with these notes:
+
+- PETG, printed as the STL is oriented: outer face down, no supports, no scaling.
+- Textured PEI build plate for the matte outer face. A smooth plate or glass leaves the outer face glossy.
+- Layer height 0.12 mm (0.08, 0.10 or 0.16 mm also work), not 0.20 mm.
+- 100 % infill, so the plate prints solid.
+
+A shrinkage compensation that the service has measured for its own PETG is welcome. If the case does not fit, measure its outer width and depth and set `SHRINK_COMP_XY` to design ÷ measured, with the design values 298.70 and 232.07 mm.
 
 ## Assumptions to confirm
 

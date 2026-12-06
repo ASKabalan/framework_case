@@ -15,9 +15,10 @@ import math, os, sys, argparse, tempfile, shutil, subprocess
 from mathutils import Matrix
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TILT_DEG = 62.0          # tilt of the shell from horizontal, about its long (X) axis
+TILT_DEG = 58.0          # tilt of the shell from horizontal, about its long (X) axis
 CAM_ELEV_DEG = 14.0      # camera elevation above the turntable centre
-CAM_DIST = 0.56          # m, camera distance (the shell is about 0.30 m wide)
+CAM_DIST = 0.90          # m, camera distance (the shell is about 0.30 m wide)
+CAM_LENS = 60.0          # mm; distance and lens keep the near end in frame when the shell is edge-on
 PETG = (0.10, 0.33, 0.72)
 
 
@@ -69,7 +70,7 @@ def build_scene(stl, frames):
     me.materials.append(m)
 
     cam_d = bpy.data.cameras.new('cam')
-    cam_d.lens = 50
+    cam_d.lens = CAM_LENS
     cam_d.clip_start, cam_d.clip_end = 0.01, 10.0
     cam = bpy.data.objects.new('cam', cam_d)
     sc.collection.objects.link(cam)

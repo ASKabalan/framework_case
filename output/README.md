@@ -2,7 +2,7 @@
 
 A parametric rebuild of the MakerWorld *Framework 13 Hard Shell Top Case v1* for the Framework Laptop 13 Pro. One Python script, [`framework13pro_case.py`](framework13pro_case.py), runs headless in Blender 5.2.5 LTS. The script reads the original 3MF, keeps its top plate with all 137 hex holes, rebuilds the perimeter skirt and the snap clips around the Pro display lid as drawn in Framework's official CAD, and writes print-ready STL files, mesh checks, measurement reports and preview renders.
 
-<img src="preview_onepiece_outer.png" width="400"> <img src="preview_onepiece_inner.png" width="400">
+<img src="turntable.gif" width="640">
 
 ## Findings
 
@@ -21,6 +21,7 @@ The new shell has 0.40 mm clearance per side all round and clips that reach 0.25
 | file | content |
 |---|---|
 | [`framework13pro_case.py`](framework13pro_case.py) | the parametric Blender script, all parameters at the top |
+| [`render_turntable.py`](render_turntable.py) | turntable animation of the one-piece shell, `turntable.mp4` and `turntable.gif` |
 | `FW13Pro_shell_onepiece.stl` | one-piece shell, 298.70 × 232.07 × 5.27 mm, 83 g |
 | `FW13Pro_shell_split_left.stl`, `FW13Pro_shell_split_right.stl` | two-piece shell cut at X = 0, 149.35 × 232.07 × 5.27 mm, 42 g each |
 | `FW13Pro_testfit_front_corner.stl` | 60 × 60 mm front corner with clips on both edges, 5 g |
@@ -43,6 +44,9 @@ blender --background --factory-startup --python output/framework13pro_case.py
 
 # STLs and reports only (a few seconds)
 blender --background --factory-startup --python output/framework13pro_case.py -- --no-render
+
+# turntable animation of the exported one-piece shell (about 15 min)
+blender --background --factory-startup --python output/render_turntable.py
 
 # one-off parameter overrides
 blender --background --factory-startup --python output/framework13pro_case.py -- \

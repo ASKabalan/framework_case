@@ -2,7 +2,7 @@
 
 A parametric rebuild of the MakerWorld *Framework 13 Hard Shell Top Case v1* for the Framework Laptop 13 Pro. One Python script, [`framework13pro_case.py`](framework13pro_case.py), runs headless in Blender 5.2.5 LTS. The script reads the original 3MF, keeps its top plate with all 137 hex holes, rebuilds the perimeter skirt and the snap clips around the Pro display lid as drawn in Framework's official CAD, and writes print-ready STL files, mesh checks, measurement reports and preview renders.
 
-<img src="turntable.gif" width="640">
+<img src="animation/turntable.gif" width="640">
 
 ## Findings
 
@@ -21,18 +21,19 @@ The new shell has 0.40 mm clearance per side all round and clips that reach 0.25
 | file | content |
 |---|---|
 | [`framework13pro_case.py`](framework13pro_case.py) | the parametric Blender script, all parameters at the top |
-| [`render_turntable.py`](render_turntable.py) | turntable animation of the one-piece shell, `turntable.mp4` and `turntable.gif` |
-| `FW13Pro_shell_onepiece.stl` | one-piece shell, 298.70 × 232.07 × 5.27 mm, 83 g |
-| `FW13Pro_shell_split_left.stl`, `FW13Pro_shell_split_right.stl` | two-piece shell cut at X = 0, 149.35 × 232.07 × 5.27 mm, 42 g each |
-| `FW13Pro_testfit_front_corner.stl` | 60 × 60 mm front corner with clips on both edges, 5 g |
-| `FW13Pro_testfit_hinge_corner.stl` | 60 × 60 mm right-hand hinge corner: end of the hinge cap, clip ramp and corner clip, 5 g |
-| `FW13Pro_testfit_ring.stl` | full-size perimeter ring: skirt, all clips and a 10 mm band of plate, 21 g |
-| `FW13Pro_testfit_ring_left.stl`, `FW13Pro_testfit_ring_right.stl` | the ring cut at X = 0 for smaller beds, 11 g each |
-| `preview_<part>_outer.png`, `preview_<part>_inner.png` | Cycles renders of every part, outer face and inside |
-| [`fit_check_pro_cad.png`](fit_check_pro_cad.png) | sections of the new and original shells over the Pro CAD at six stations |
+| [`render_turntable.py`](render_turntable.py) | turntable animation of the one-piece shell |
+| `stls/FW13Pro_shell_onepiece.stl` | one-piece shell, 298.70 × 232.07 × 5.27 mm, 83 g |
+| `stls/FW13Pro_shell_split_left.stl`, `stls/FW13Pro_shell_split_right.stl` | two-piece shell cut at X = 0, 149.35 × 232.07 × 5.27 mm, 42 g each |
+| `stls/FW13Pro_testfit_front_corner.stl` | 60 × 60 mm front corner with clips on both edges, 5 g |
+| `stls/FW13Pro_testfit_hinge_corner.stl` | 60 × 60 mm right-hand hinge corner: end of the hinge cap, clip ramp and corner clip, 5 g |
+| `stls/FW13Pro_testfit_ring.stl` | full-size perimeter ring: skirt, all clips and a 10 mm band of plate, 21 g |
+| `stls/FW13Pro_testfit_ring_left.stl`, `stls/FW13Pro_testfit_ring_right.stl` | the ring cut at X = 0 for smaller beds, 11 g each |
+| `snapshot/preview_<part>_outer.png`, `snapshot/preview_<part>_inner.png` | Cycles renders of every part, outer face and inside |
+| [`snapshot/fit_check_pro_cad.png`](snapshot/fit_check_pro_cad.png) | sections of the new and original shells over the Pro CAD at six stations |
 | [`dimensions_report.md`](dimensions_report.md) | every measured dimension, original and new, written by the script |
 | [`validation_report.md`](validation_report.md) | mesh checks of the exported STL files, written by the script |
 | [`report.json`](report.json) | the same data in machine-readable form |
+| [`animation/turntable.gif`](animation/turntable.gif), [`animation/turntable.mp4`](animation/turntable.mp4) | turntable of the one-piece shell, outer face then inside |
 
 The STL files stay out of the git repository, see [Sources and licences](#sources-and-licences). With the original 3MF in `input/`, a run of the script regenerates them in a few seconds.
 
@@ -40,20 +41,20 @@ The STL files stay out of the git repository, see [Sources and licences](#source
 
 ```sh
 # everything: STLs, reports and 16 preview renders (about 4 min on 4 CPU cores)
-blender --background --factory-startup --python output/framework13pro_case.py
+blender --background --factory-startup --python HexaCover/framework13pro_case.py
 
 # STLs and reports only (a few seconds)
-blender --background --factory-startup --python output/framework13pro_case.py -- --no-render
+blender --background --factory-startup --python HexaCover/framework13pro_case.py -- --no-render
 
 # turntable animation of the exported one-piece shell (about 15 min)
-blender --background --factory-startup --python output/render_turntable.py
+blender --background --factory-startup --python HexaCover/render_turntable.py
 
 # one-off parameter overrides
-blender --background --factory-startup --python output/framework13pro_case.py -- \
+blender --background --factory-startup --python HexaCover/framework13pro_case.py -- \
         --set CLEARANCE=0.35 --set CLIP_GAP=0.05 --set SHRINK_COMP_XY=1.003
 ```
 
-The script reads the first `*.3mf` in `input/` (or `--input path`) and writes into its own folder (or `--out dir`). Further options are `--samples N` (Cycles samples, default 32) and `--res WxH` (default 1600x1000). The exit status is 1 when any exported mesh fails validation.
+The script reads the first `*.3mf` in the repository's `input/` folder (or `--input path`). It writes the STLs to `stls/`, the previews to `snapshot/` and the reports next to itself (or under `--out dir`). Further options are `--samples N` (Cycles samples, default 32) and `--res WxH` (default 1600x1000). The exit status is 1 when any exported mesh fails validation.
 
 ## Parameters
 
@@ -139,7 +140,7 @@ The shell covers the back of the display lid (the aluminium A-cover) and wraps 0
 
 ## Fit check against the Pro CAD
 
-![Sections of the new and original shells over the Framework Laptop 13 Pro CAD at six stations](fit_check_pro_cad.png)
+![Sections of the new and original shells over the Framework Laptop 13 Pro CAD at six stations](snapshot/fit_check_pro_cad.png)
 
 *Sections normal to the lid edge at six stations with the lid closed. Blue is the new shell, orange the original shell, dark grey the aluminium A-cover of the Pro lid, green the display bezel and hinge cap, and light grey the base and hinge parts. The horizontal axis u runs outwards from the lid's outer face (negative values lie under the lid), and the vertical axis gives the height above the base top, with the lid top at 5.10 mm. Each panel title states the station and the clip position against the rim.*
 
@@ -218,14 +219,14 @@ The script re-imports every exported STL and checks each file. All eight files a
 
 | part | outer face | inside |
 |---|---|---|
-| one-piece shell | <img src="preview_onepiece_outer.png" width="380"> | <img src="preview_onepiece_inner.png" width="380"> |
-| left half | <img src="preview_split_left_outer.png" width="380"> | <img src="preview_split_left_inner.png" width="380"> |
-| right half | <img src="preview_split_right_outer.png" width="380"> | <img src="preview_split_right_inner.png" width="380"> |
-| front test corner | <img src="preview_testfit_front_corner_outer.png" width="380"> | <img src="preview_testfit_front_corner_inner.png" width="380"> |
-| hinge test corner | <img src="preview_testfit_hinge_corner_outer.png" width="380"> | <img src="preview_testfit_hinge_corner_inner.png" width="380"> |
-| perimeter test ring | <img src="preview_testfit_ring_outer.png" width="380"> | <img src="preview_testfit_ring_inner.png" width="380"> |
-| ring, left half | <img src="preview_testfit_ring_left_outer.png" width="380"> | <img src="preview_testfit_ring_left_inner.png" width="380"> |
-| ring, right half | <img src="preview_testfit_ring_right_outer.png" width="380"> | <img src="preview_testfit_ring_right_inner.png" width="380"> |
+| one-piece shell | <img src="snapshot/preview_onepiece_outer.png" width="380"> | <img src="snapshot/preview_onepiece_inner.png" width="380"> |
+| left half | <img src="snapshot/preview_split_left_outer.png" width="380"> | <img src="snapshot/preview_split_left_inner.png" width="380"> |
+| right half | <img src="snapshot/preview_split_right_outer.png" width="380"> | <img src="snapshot/preview_split_right_inner.png" width="380"> |
+| front test corner | <img src="snapshot/preview_testfit_front_corner_outer.png" width="380"> | <img src="snapshot/preview_testfit_front_corner_inner.png" width="380"> |
+| hinge test corner | <img src="snapshot/preview_testfit_hinge_corner_outer.png" width="380"> | <img src="snapshot/preview_testfit_hinge_corner_inner.png" width="380"> |
+| perimeter test ring | <img src="snapshot/preview_testfit_ring_outer.png" width="380"> | <img src="snapshot/preview_testfit_ring_inner.png" width="380"> |
+| ring, left half | <img src="snapshot/preview_testfit_ring_left_outer.png" width="380"> | <img src="snapshot/preview_testfit_ring_left_inner.png" width="380"> |
+| ring, right half | <img src="snapshot/preview_testfit_ring_right_outer.png" width="380"> | <img src="snapshot/preview_testfit_ring_right_inner.png" width="380"> |
 
 ## Method
 

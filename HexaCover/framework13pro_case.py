@@ -1,14 +1,14 @@
 # -----------------------------------------------------------------------------
 # Framework Laptop 13 Pro: parametric hard-shell lid case (Blender, headless)
 #
-#   blender --background --factory-startup --python output/framework13pro_case.py
-#   blender --background --factory-startup --python output/framework13pro_case.py -- --no-render
-#   blender --background --factory-startup --python output/framework13pro_case.py -- \
+#   blender --background --factory-startup --python HexaCover/framework13pro_case.py
+#   blender --background --factory-startup --python HexaCover/framework13pro_case.py -- --no-render
+#   blender --background --factory-startup --python HexaCover/framework13pro_case.py -- \
 #           --set CLEARANCE=0.35 --set CLIP_ENGAGE=0.20 --samples 48
 #
 # Input : ./input/*.3mf  (MakerWorld "Framework 13 Hard Shell Top Case v1", one-piece object)
-# Output: the folder this script lives in (./output/): STLs in print orientation,
-#         preview PNGs, dimensions_report.md, validation_report.md, report.json
+# Output: the folder this script lives in (./HexaCover/): stls/ (print orientation),
+#         snapshot/ (preview PNGs), dimensions_report.md, validation_report.md, report.json
 #
 # What it does
 #   * keeps the original top plate: thickness and the full hex pattern are taken from
@@ -945,7 +945,9 @@ def validation_report(checks, path):
 def main():
     t0 = time.time()
     args = parse_args()
-    os.makedirs(args.out, exist_ok=True)
+    stl_dir, snap_dir = os.path.join(args.out, 'stls'), os.path.join(args.out, 'snapshot')
+    for d in (args.out, stl_dir, snap_dir):
+        os.makedirs(d, exist_ok=True)
     P = resolve_params(args.set)
     print('input :', args.input)
     print('output:', args.out)
@@ -1027,7 +1029,7 @@ def main():
         print_orientation(me, z_top)
         tmp = bpy.data.objects.new(ob.name + '_print', me)
         bpy.context.scene.collection.objects.link(tmp)
-        path = os.path.join(args.out, ob.name + '.stl')
+        path = os.path.join(stl_dir, ob.name + '.stl')
         export_stl(tmp, path)
         bpy.data.objects.remove(tmp, do_unlink=True)
         imp = import_stl(path)
@@ -1057,7 +1059,7 @@ def main():
         # camera for the inner view looks into the corner of the test pieces (walls on the far side)
         inner_dirs = {'testfit_front_corner': (0.52, 0.80, 0.62)}
         use_frame = [(stems[ob.name], ob.data, inner_dirs.get(stems[ob.name], (0.52, -0.80, 0.62))) for ob in parts]
-        render_previews(use_frame, args.out, args.samples, res)
+        render_previews(use_frame, snap_dir, args.samples, res)
 
     bad = [r['part'] for r in checks if not r['ok']]
     print('done in %.0f s; %s' % (time.time() - t0, 'ALL MESHES PASS' if not bad else 'FAILED: ' + ', '.join(bad)))

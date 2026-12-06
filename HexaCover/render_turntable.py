@@ -1,14 +1,14 @@
 # -----------------------------------------------------------------------------
 # Turntable animation of the Framework Laptop 13 Pro lid shell (Blender, headless)
 #
-#   blender --background --factory-startup --python output/render_turntable.py
-#   blender --background --factory-startup --python output/render_turntable.py -- \
-#           --frames 96 --samples 16 --res 960x640 --stl output/FW13Pro_shell_onepiece.stl
+#   blender --background --factory-startup --python HexaCover/render_turntable.py
+#   blender --background --factory-startup --python HexaCover/render_turntable.py -- \
+#           --frames 96 --samples 16 --res 960x640 --stl HexaCover/stls/FW13Pro_shell_onepiece.stl
 #
 # Run framework13pro_case.py first: this script renders the exported one-piece STL.
 # The shell stands tilted on a turntable, so one turn shows the outer face (hex plate)
 # and, half a turn later, the inside with the skirt and the snap clips.
-# Output (next to this script): turntable.mp4 (H.264) and turntable.gif, both looping.
+# Output: animation/turntable.mp4 (H.264) and animation/turntable.gif, both looping.
 # -----------------------------------------------------------------------------
 import bpy
 import math, os, sys, argparse, tempfile, shutil, subprocess
@@ -25,8 +25,8 @@ PETG = (0.10, 0.33, 0.72)
 def parse_args():
     argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
     ap = argparse.ArgumentParser(prog='render_turntable.py')
-    ap.add_argument('--stl', default=os.path.join(HERE, 'FW13Pro_shell_onepiece.stl'))
-    ap.add_argument('--out', default=HERE)
+    ap.add_argument('--stl', default=os.path.join(HERE, 'stls', 'FW13Pro_shell_onepiece.stl'))
+    ap.add_argument('--out', default=os.path.join(HERE, 'animation'))
     ap.add_argument('--frames', type=int, default=96, help='frames per full turn (24 fps)')
     ap.add_argument('--samples', type=int, default=16)
     ap.add_argument('--res', default='960x640')
@@ -147,6 +147,7 @@ def main():
     if not os.path.exists(a.stl):
         raise SystemExit('%s not found: run framework13pro_case.py first' % a.stl)
     res = tuple(int(x) for x in a.res.lower().split('x'))
+    os.makedirs(a.out, exist_ok=True)
     build_scene(a.stl, a.frames)
     setup_render(a.samples, res)
     sc = bpy.context.scene

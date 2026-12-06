@@ -4,8 +4,6 @@
 #   blender --background --factory-startup --python HexaCover/render_turntable.py
 #   blender --background --factory-startup --python HexaCover/render_turntable.py -- \
 #           --frames 96 --samples 16 --res 960x640 --stl HexaCover/stls/FW13Pro_shell_onepiece.stl
-#   blender --background --factory-startup --python HexaCover/render_turntable.py -- \
-#           --stl FullCover/stls/FullCover_onepiece.stl --out FullCover/animation --roughness 0.7
 #
 # Run the design's case script first: this script renders its exported one-piece STL.
 # The shell stands tilted on a turntable, so one turn shows the outer face and, half a

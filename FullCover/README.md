@@ -1,63 +1,77 @@
-# Framework Laptop 13 Pro full-cover lid case
+# Framework Laptop 13 Pro full covers
 
-A snap-on case for the display lid of the Framework Laptop 13 Pro with a solid top plate in place of the HexaCover's hex holes. The edge, the clips and the fit are those of [HexaCover](../HexaCover/README.md), checked against Framework's official CAD. This design adds a solid 1.00 mm plate, a finger notch in the front edge to lever the case off, and a two-piece version whose halves clip together with snap latches, without glue. One script, [`fullcover_case.py`](fullcover_case.py), runs headless in Blender 5.2.5 LTS and writes print-ready STL files, mesh checks and preview renders. The geometry comes from the script and Framework's CAD alone, so the STL files are part of this repository.
+Two covers for the Framework Laptop 13 Pro, each printed in one piece: a top cover that snaps onto the display lid and a bottom cover that holds the base by friction. The top cover keeps the edge, the clips and the fit of [HexaCover](../HexaCover/README.md) and replaces its hex holes with a solid 1.00 mm plate. The bottom cover is a 1.00 mm tray shaped on the base in Framework's official CAD, with openings for the feet, the air intake, the ports and the speakers. One script, [`fullcover_case.py`](fullcover_case.py), runs headless in Blender 5.2.5 LTS and writes print-ready STL files of both covers and their test pieces, the mesh and fit checks and the preview renders. The geometry comes from the scripts and Framework's CAD alone, so the STL files are part of this repository.
 
 <img src="animation/turntable.gif" width="640">
 
+*The closed laptop wearing both covers: the top cover, then the bottom cover half a turn later. The grey laptop is a stand-in built from the CAD measurements.*
+
 ## Design
 
-- **Edge.** The script imports the edge code of [`HexaCover/framework13pro_case.py`](../HexaCover/framework13pro_case.py) and uses the same values: 0.40 mm clearance per side, clips that reach 0.25 mm under the lid face with a 0.10 mm gap below the aluminium rim, and a plain wall along the hinge cap. The [fit check](#fit-check-against-the-pro-cad) on the exported case repeats the HexaCover results.
-- **Plate.** The plate is solid and 1.00 mm thick, against 1.27 mm with 137 hex holes on HexaCover. The one-piece case weighs 93 g in PETG, against 83 g for HexaCover and 117 g for a solid plate at 1.27 mm.
-- **Finger notch.** A 20 mm notch in the front skirt, centred on the lid, cuts the skirt back to 1.0 mm below the plate and exposes the lid's front edge. A fingertip in the notch lifts the front of the case, and the clips then let go one after another.
-- **Two-piece version.** The halves join at X = 0 with seven snap latches. Each latch is an arrow-shaped tab on one half that clicks into a pocket in the other, and the tabs alternate between the halves. The latches lie in the plane of the plate and go straight through it, so every wall is vertical and both halves print flat without supports.
-- **Matte finish.** A case printed outer face down on a textured PEI sheet takes on the sheet's matte texture across its outer face, which hides fingerprints and small scratches. Clear or translucent PETG comes out frosted.
+### Top cover
+
+- **Edge.** The script imports the edge code of [`HexaCover/framework13pro_case.py`](../HexaCover/framework13pro_case.py) and uses the same values: 0.40 mm clearance per side, clips that reach 0.25 mm under the lid face with a 0.10 mm gap below the aluminium rim, and a plain wall along the hinge cap.
+- **Plate.** The plate is solid and 1.00 mm thick, against 1.27 mm with 137 hex holes on HexaCover. The cover weighs 93 g in PETG, against 83 g for HexaCover and 117 g for a solid plate at 1.27 mm.
+- **Finger notch.** A 20 mm notch in the front skirt, centred on the lid, cuts the skirt back to 1.0 mm below the plate and exposes the lid's front edge. A fingertip in the notch lifts the front of the cover, and the clips then let go one after another.
+
+### Bottom cover
+
+- **Tray.** The floor and the walls are 1.00 mm thick and follow the base's convex hull with a gap of 0.10 mm, or 0.14 mm on 45° edges. The floor runs under the base's flat bottom and follows its rise towards the hinge. The walls end 0.50 mm below the deck top, clear of the lid when it closes. The cover stops 10.5 mm from the hinge edge, which leaves room for the top cover to swing past when the lid opens.
+- **Grip.** The bottom cover has no clips and no screws and holds by friction. From 8.0 mm below the deck top the side walls lean inwards, so they meet the base's sides 5.0 mm below the deck top and reach 0.15 mm into them at the wall tops. The base pushes the walls outwards as it goes in, and each wall presses back with about 0.05 N per millimetre of its length. In addition, the long rubber foot at the rear goes through a slot 0.10 mm narrower than the rubber on each side.
+- **Feet.** The three rubber feet stay on the laptop and pass through the floor. The front feet stand 0.9 mm and the rear foot 2.1 mm proud of the cover's underside, so the laptop still stands on its own feet. The holes for the front feet are 0.30 mm larger than the rubber on each side.
+- **Openings.** One window, 2 mm larger than the slots on every side, leaves the air intake open. Holes of 11 × 10 mm leave the two expansion-card release buttons free. The side walls open in front of the four expansion cards, the audio jack, both speaker grilles and the two card LEDs. Under the cards the floor drops by 0.30 mm, so the cards slide in and out freely.
+- **Screws.** Three pockets in the floor's inner face, 7 mm across and 0.40 mm deep, leave room for the screw heads under the cover.
+
+### Both covers
+
+- **Matte finish.** Both covers print with their outer face on the bed: the top cover's plate and the bottom cover's floor. A textured PEI sheet gives that face its matte texture, which hides fingerprints and small scratches. Clear or translucent PETG comes out frosted.
+- **Test pieces.** Each cover has a light test piece that checks the fit before the full print: a perimeter ring for the top cover and a frame for the bottom cover (see [Test fit before the full print](#test-fit-before-the-full-print)).
 
 ## Files
 
 | file | content |
 |---|---|
-| [`fullcover_case.py`](fullcover_case.py) | the parametric Blender script, all parameters at the top |
-| [`latch_figure.py`](latch_figure.py) | draws `snapshot/latch_detail.png` from `report.json` (Python 3 with matplotlib) |
-| [`stls/FullCover_onepiece.stl`](stls/FullCover_onepiece.stl) | one-piece case, 298.70 × 232.07 × 5.00 mm, 93 g |
-| [`stls/FullCover_split_left.stl`](stls/FullCover_split_left.stl), [`stls/FullCover_split_right.stl`](stls/FullCover_split_right.stl) | the two halves, 159.35 × 232.07 × 5.00 mm including the tabs, 46 g each |
-| [`stls/FullCover_testfit_front_corner.stl`](stls/FullCover_testfit_front_corner.stl) | 60 × 60 mm front corner with clips on both edges, 5 g |
-| [`stls/FullCover_testfit_hinge_corner.stl`](stls/FullCover_testfit_hinge_corner.stl) | 60 × 60 mm right-hand hinge corner, 5 g |
-| [`stls/FullCover_testfit_ring.stl`](stls/FullCover_testfit_ring.stl) | full-size perimeter ring with all clips, the notch and a 10 mm band of plate, 18 g |
-| [`stls/FullCover_testfit_ring_left.stl`](stls/FullCover_testfit_ring_left.stl), [`stls/FullCover_testfit_ring_right.stl`](stls/FullCover_testfit_ring_right.stl) | the ring in two halves that latch at the front and hinge bands, 9 g each |
-| [`stls/FullCover_latch_coupon_left.stl`](stls/FullCover_latch_coupon_left.stl), [`stls/FullCover_latch_coupon_right.stl`](stls/FullCover_latch_coupon_right.stl) | a 28 × 58 mm strip of the seam with one latch each way, 1 g each |
+| [`fullcover_case.py`](fullcover_case.py) | the parametric Blender script for both covers, all parameters at the top |
+| [`render_turntable.py`](render_turntable.py) | the turntable animation of the laptop wearing both covers (Blender) |
+| [`measure_base.py`](measure_base.py) | measures the base on Framework's CAD and writes `base_reference.json` (Python 3 with numpy, scipy, pillow and OCP) |
+| [`base_reference.json`](base_reference.json) | the base's convex hull (3728 vertices, 7452 triangles), feet, release buttons, intake, screws, card bays and side openings |
+| [`stls/FullCover_top.stl`](stls/FullCover_top.stl) | top cover, 298.70 × 232.07 × 5.00 mm, 93 g |
+| [`stls/FullCover_top_testring.stl`](stls/FullCover_top_testring.stl) | its perimeter ring with all clips, the notch and a 10 mm band of plate, 18 g |
+| [`stls/FullCover_bottom.stl`](stls/FullCover_bottom.stl) | bottom cover, 298.83 × 219.58 × 11.15 mm, 80 g |
+| [`stls/FullCover_bottom_testframe.stl`](stls/FullCover_bottom_testframe.stl) | its frame: the walls, a 12 mm band of floor and the rear-foot slot, 26 g |
 | `snapshot/preview_<part>_outer.png`, `snapshot/preview_<part>_inner.png` | Cycles renders of every part, outer face and inside |
-| `snapshot/closeup_latch_apart.png`, `snapshot/closeup_latch_joined.png`, `snapshot/closeup_notch.png` | close-ups of the latches and the notch |
-| [`snapshot/latch_detail.png`](snapshot/latch_detail.png) | plan drawing of one latch with its dimensions |
-| [`validation_report.md`](validation_report.md) | mesh checks, the halves against the whole, latch numbers, written by the script |
-| [`report.json`](report.json) | the same data in machine-readable form |
-| [`animation/turntable.gif`](animation/turntable.gif), [`animation/turntable.mp4`](animation/turntable.mp4) | turntable of the one-piece case, outer face then inside |
+| `snapshot/closeup_notch.png`, `snapshot/closeup_bottom_side.png` | close-ups of the notch and of the bottom cover's left side on the base |
+| [`validation_report.md`](validation_report.md) | mesh checks of every STL and the bottom cover's fit against the base, written by the script |
+| [`report.json`](report.json) | the same data in machine-readable form, with the transforms that place each STL on the laptop |
+| [`animation/turntable.gif`](animation/turntable.gif), [`animation/turntable.mp4`](animation/turntable.mp4) | turntable of the laptop wearing both covers |
 
-## Running the script
+## Running the scripts
 
 ```sh
-# everything: STLs, reports and 23 renders (about 11 min on 4 CPU cores)
+# everything: STLs, reports and 10 renders (about 5 min on 4 CPU cores)
 blender --background --factory-startup --python FullCover/fullcover_case.py
 
-# STLs and reports only (a few seconds)
+# STLs and reports only (about 20 s)
 blender --background --factory-startup --python FullCover/fullcover_case.py -- --no-render
 
-# latch drawing from report.json
-python3 FullCover/latch_figure.py
-
-# turntable of the one-piece case (about 8 min)
-blender --background --factory-startup --python HexaCover/render_turntable.py -- \
-        --stl FullCover/stls/FullCover_onepiece.stl --out FullCover/animation --roughness 0.7 --samples 12
+# turntable from the STLs and report.json (about 10 min)
+blender --background --factory-startup --python FullCover/render_turntable.py
 
 # one-off parameter overrides
 blender --background --factory-startup --python FullCover/fullcover_case.py -- \
-        --set LATCH_CLEAR=0.15 --set NOTCH_WIDTH=24 --set SHRINK_COMP_XY=1.003
+        --set WALL_GRIP=0.20 --set NOTCH_WIDTH=24 --set SHRINK_COMP_XY=1.003
+
+# base_reference.json from the CAD again (about 40 s)
+python3 FullCover/measure_base.py "Framework Laptop 13 Pro CAD.stp"
 ```
 
-The script needs no input file, only the `HexaCover` folder next to its own, from which it imports the edge code. It writes the STLs to `stls/`, the renders to `snapshot/` and the reports next to itself (or under `--out dir`). Further options are `--samples N` (Cycles samples, default 32) and `--res WxH` (default 1600x1000). The exit status is 1 when any exported mesh or any pair of halves fails its check.
+The script reads `base_reference.json` next to itself and imports the edge code from the `HexaCover` folder next to its own, so it needs neither the CAD nor any other input. It writes the STLs to `stls/`, the renders to `snapshot/` and the reports next to itself (or under `--out dir`). Further options are `--samples N` (Cycles samples, default 32) and `--res WxH` (default 1600x1000). The exit status is 1 when any exported mesh fails its check, or when the bottom cover reaches into the base anywhere but at the leaning side walls or comes closer to it than `BOT_CLEAR`.
 
 ## Parameters
 
-The edge parameters `CLEARANCE`, `WALL_X`, `WALL_Y`, `INNER_FILLET`, `OUTER_CORNER_R`, the five `CLIP_` values and the three `HINGE_` values have the same names, meanings and defaults as in [HexaCover](../HexaCover/README.md#parameters), and so do `SHRINK_COMP_XY`, `TEST_SIZE` and `RING_BAND`. The others are new or differ:
+### Top cover
+
+The edge parameters `CLEARANCE`, `WALL_X`, `WALL_Y`, `INNER_FILLET`, `OUTER_CORNER_R`, the five `CLIP_` values and the three `HINGE_` values have the same names, meanings and defaults as in [HexaCover](../HexaCover/README.md#parameters), and so do `RING_BAND` and `SHRINK_COMP_XY`. The latter scales every part of both covers. The others are new:
 
 | parameter | default | meaning |
 |---|---|---|
@@ -66,51 +80,34 @@ The edge parameters `CLEARANCE`, `WALL_X`, `WALL_Y`, `INNER_FILLET`, `OUTER_CORN
 | `NOTCH_KEEP` | 1.0 | skirt left below the plate underside inside the notch, at least 0.2 |
 | `NOTCH_RADIUS` | 1.5 | radius of the notch's two inner corners |
 | `NOTCH_CHAMFER` | 0.6 | 45° chamfer where the notch meets the skirt's lower edge |
-| `SPLIT_X` | 0.0 | X position of the seam |
-| `SEAM_GAP` | 0.0 | gap between the straight seam faces, 0 = the halves butt together |
-| `LATCH_COUNT` | 7 | latches along the seam, tabs alternating between the halves, 0 = plain cut |
-| `LATCH_END` | None = 110.46 | distance of the first and last latch from the centre. None puts them in the middle of the test ring's plate band, so the ring halves latch too |
-| `LATCH_LENGTH` | 10.0 | how far a tab reaches into the other half |
-| `LATCH_HEAD` | 3.0 | length of the arrow head, tip to barb |
-| `LATCH_PRONG` | 1.4 | width of each of the tab's two prongs |
-| `LATCH_SLIT` | 1.0 | slit between the prongs, the room they flex into |
-| `LATCH_BARB` | 0.45 | barb height on each side of the head |
-| `LATCH_RETURN_DEG` | 60 | angle of the barb's back face to the tab axis. At 60 the latch holds firmly and still releases, and from about 73 it locks for good |
-| `LATCH_CLEAR` | 0.12 | side clearance between tab and pocket |
-| `LATCH_PLAY` | 0.05 | play along the tab once latched |
-| `LATCH_TIP_CLEAR` | 0.30 | clearance in front of the tab tip |
-| `COUPON_MARGIN` | 8.0 | plate kept round the two latches of the latch coupon |
 
-All lengths are in millimetres. The script stops on impossible values, such as a slit too narrow for the prongs to flex past the barbs or latches that run into the skirt, and warns about risky ones, such as a prong strain above 3 %.
+### Bottom cover
 
-## Snap latches
+Heights count from the deck top, the keyboard side of the base, with the base's flat bottom 10.55 mm below it. Distances along the laptop count from the hinge edge.
 
-![Plan drawing of one snap latch: the tab on the left half and the pocket in the right half, pulled apart and latched](snapshot/latch_detail.png)
+| parameter | default | meaning |
+|---|---|---|
+| `BOT_T` | 1.00 | floor and wall thickness |
+| `BOT_CLEAR` | 0.10 | gap between the base and the floor and walls, 1.41 times as much on 45° edges |
+| `WALL_TOP` | −0.50 | height of the wall tops |
+| `WALL_GRIP` | 0.15 | how far each side wall reaches into the base at the wall top |
+| `WALL_GRIP_FROM` | −8.0 | height where the side walls start to lean in |
+| `REAR_Z` | 10.5 | rear edge of the cover |
+| `FOOT_GRIP` | 0.10 | the rear-foot slot is this much narrower than the rubber, per side |
+| `FOOT_CLEAR` | 0.30 | the front-foot holes are this much larger than the rubber, per side |
+| `CARD_CLEAR` | 0.30 | the floor under the expansion cards drops by this much |
+| `CARD_MARGIN` | 0.50 | the side openings for the cards run this far past each card bay |
+| `PORT_INSET` | 0.30 | at the card and jack openings the floor stops this far inside the base's side |
+| `JACK_OPENING` | 12.0 | width of the side opening at the audio jack |
+| `SPEAKER_MARGIN` | 1.0 | the speaker openings run this far past the grilles, at both ends and below |
+| `LED_HOLE_D` | 2.5 | holes in front of the card LEDs |
+| `BUTTON_HOLE_X`, `BUTTON_HOLE_Z` | 11.0, 10.0 | holes under the card-release buttons, across and along the laptop |
+| `INTAKE_MARGIN` | 2.0 | the intake window runs this far past the slots |
+| `SCREW_POCKET_D`, `SCREW_POCKET_DEPTH` | 7.0, 0.40 | pockets in the floor's inner face over the three screws under the cover |
+| `FRAME_BAND` | 12.0 | test frame: floor kept along the sides and the front, 0 = no frame |
+| `FRAME_REAR` | 37.0 | test frame: the whole floor is kept from the rear edge to this distance, round the rear-foot slot |
 
-*Plan view of one latch, in millimetres. Left: the tab on the left half (blue) and the pocket in the right half (orange), pulled apart. Right: the same latch closed, with the halves butting together at the seam. The next latch along the seam points the other way.*
-
-Each latch is an arrow-shaped tab, 10 mm long, on one half and a matching pocket in the other. A slit divides the tab into two prongs 1.4 mm wide. When the halves are pushed together, the 30° lead-in of the arrow head squeezes the prongs 0.33 mm each into the slit, so the head passes the narrower throat of the pocket. Past the throat the prongs spring back, and the barbs catch behind the shoulders of the pocket. The back faces of the barbs stand at 60° to the tab, which holds the halves firmly and still lets them part under a strong pull. The prongs flex in the plane of the plate, along their printed lines, the strong direction of an FDM part.
-
-| quantity | value |
-|---|---|
-| latches | seven, 36.8 mm apart, from Y = −110.5 to +110.5 mm |
-| tab: neck, head over the barbs, slit, prongs | 3.80, 4.70, 1.00, 2 × 1.40 mm |
-| pocket: throat, chamber, depth | 4.04, 4.94, 10.30 mm |
-| clearance: sides, tip, play at the barbs | 0.12, 0.30, 0.05 mm |
-| prong deflection on the way in | 0.33 mm each, with 0.34 mm of slit to spare |
-| peak prong strain | 1.7 %, below the 3 % limit for repeated PETG snap fits |
-| push-in force | about 3.6 N per latch |
-| pull-out force | about 14 N per latch, about 100 N for all seven |
-
-The forces are estimates for cantilever prongs with a modulus of 2.0 GPa and a friction coefficient of 0.3. The [latch coupon](#test-fit-before-the-full-print) shows the real feel.
-
-**Assembly.** Lay both halves outer face down on a flat table, as they come off the printer, with the seams facing each other. Line up the front edges and press the halves together at the front latch until it clicks. Work along the seam towards the hinge, latch by latch, pressing the plates flat on the table so the tabs slide in the plane. Once the seam is closed and the front and hinge edges line up, snap the assembled case onto the lid like the one-piece case. To part the halves again, pull them apart along the seam, starting at one end.
-
-The latches hold the halves together in the plane, keep the front and hinge edges in line within 0.12 mm and limit folding at the seam to a few degrees. They do not stop one half from sliding up or down against the other. On the laptop the plate rests on the lid, which keeps both halves flush. A drop of cyanoacrylate glue in each pocket makes the joint permanent. From outside, the seam shows as a line with seven arrow outlines, each with its 1 mm slit open through the plate.
-
-| pulled apart | latched |
-|---|---|
-| <img src="snapshot/closeup_latch_apart.png" width="380"> | <img src="snapshot/closeup_latch_joined.png" width="380"> |
+All lengths are in millimetres. The script stops on impossible values, such as screw pockets that leave less than 0.4 mm of floor, and warns about risky ones, such as a wall grip outside 0–0.4 mm.
 
 ## Finger notch
 
@@ -118,118 +115,135 @@ The latches hold the halves together in the plane, keep the front and hinge edge
 
 *The notch in the front skirt, centred on the lid, with the lid's aluminium rim (grey) and display bezel (black) behind it.*
 
-The notch is 20 mm wide, with 1.5 mm radii at its inner corners and 0.6 mm chamfers where it meets the skirt's lower edge. Inside the notch the skirt ends 1.0 mm below the plate and the clip is cut away, so the lid's front edge lies open over 3 mm. To remove the case, slide a fingertip or fingernail under the case in the notch and lift: the front clips let go first, then those along the sides. The clips run right up to the notch on both sides, which keeps the front edge in place while the case is on. The notch lies on the seam, so each half of the two-piece version has one half of the notch.
+The notch is 20 mm wide, with 1.5 mm radii at its inner corners and 0.6 mm chamfers where it meets the skirt's lower edge. Inside the notch the skirt ends 1.0 mm below the plate and the clip is cut away, so the lid's front edge lies open over 3 mm. To remove the cover, slide a fingertip or fingernail under the cover in the notch and lift: the front clips let go first, then those along the sides. The clips run right up to the notch on both sides, which keeps the front edge in place while the cover is on.
+
+## Bottom cover on the base
+
+<img src="snapshot/closeup_bottom_side.png" width="640">
+
+*The bottom cover's left side on the base (grey), from the rear edge on the left: the openings for the two expansion cards on this side with the card LED's hole between them, then the audio jack. The walls between the openings grip the base.*
+
+| quantity | value |
+|---|---|
+| gap to the base: floor and walls, 45° edges | 0.10, 0.14 mm |
+| wall tops | 0.50 mm below the deck top |
+| side walls: contact from, reach into the base at the wall top | 5.0 mm below the deck top, 0.15 mm |
+| wall grip: bending strain, push per mm of wall | 0.18 %, 0.054 N/mm |
+| gripping wall length: left, right | 97 mm, 109 mm |
+| rear-foot slot, against the rubber at the floor | 224.77 × 5.77 mm, against 224.97 × 5.97 mm |
+| front-foot holes, against the rubber at the floor | 27.57 × 6.57 mm, against 26.97 × 5.97 mm |
+| feet below the cover's underside: front, rear | 0.9 mm, 2.1 mm |
+| floor left under the screw pockets: rear screw, front screws | 0.73 mm, 0.60 mm |
+| rear edge, furthest reach of the top cover while the lid opens | 10.50 mm, 10.04 mm from the hinge edge |
+
+The push of the walls is an estimate for a 1.00 mm PETG wall that bends as a cantilever from the floor, with a modulus of 2.0 GPa. Over the gripping length it comes to about 5 N on each side, and with a friction coefficient of 0.3 to a hold of about 3 N, four times the weight of the cover. The rubber in the rear-foot slot adds to that.
+
+**Fitting.** Close the lid and lay the laptop upside down. Place the cover on the base with its open end at the hinge and the holes over the feet, then press it down evenly, starting at the rear foot, until the floor rests on the base. The side walls spread by up to 0.15 mm as they pass the base's sides. To take the cover off, lay the laptop upside down again, hold it down and lift the cover at its front edge: the side walls let go from the front, and the rear foot leaves its slot last.
 
 ## Fit check against the Pro CAD
 
-The edge profile is the HexaCover profile, and the plate underside rests on the lid top as before. The same analysis on the exported one-piece STL reproduces the HexaCover results. With the lid closed, no part of the Pro CAD overlaps the case. The smallest gaps are 0.050 mm to the display bezel, 0.424 mm to the hinge cap, 0.799 mm to the hinge plates, 1.131 mm to the keyboard deck and 2.000 mm to the bottom cover, and the plate rests on the lid top by design. Against the Framework Laptop 13 CAD the gaps stay within 0.1 mm of these values. Swept from 0° to 180° about the hinge axis, the case clears the base at every station, by at least 0.44 mm at 180° next to the hinge corners and 0.74 mm along the hinge cap. The sections in the [HexaCover fit check](../HexaCover/README.md#fit-check-against-the-pro-cad) apply unchanged, since the thinner plate only lowers the outer face.
+**Top cover.** The edge profile is the HexaCover profile, and the plate underside rests on the lid top as before. The same analysis on the exported STL reproduces the HexaCover results. With the lid closed, no part of the Pro CAD overlaps the cover. The smallest gaps are 0.050 mm to the display bezel, 0.424 mm to the hinge cap, 0.799 mm to the hinge plates and 1.131 mm to the keyboard deck, and the plate rests on the lid top by design. Against the Framework Laptop 13 CAD the gaps stay within 0.1 mm of these values. Swept from 0° to 180° about the hinge axis, the cover clears the base at every station, by at least 0.44 mm at 180° next to the hinge corners and 0.74 mm along the hinge cap. The sections in the [HexaCover fit check](../HexaCover/README.md#fit-check-against-the-pro-cad) apply unchanged, since the thinner plate only lowers the outer face.
+
+**Bottom cover.** The script samples 200 000 points on the base's convex hull and measures each against the finished cover before export. The cover reaches into the base only at the leaning side walls, between 5.00 and 0.50 mm below the deck top and at most 0.145 mm deep, and everywhere else the gap is at least 0.100 mm. A check of the exported STL against the parts of the Pro CAD gives the same picture. The base's aluminium bottom (Framework's D cover) and the keyboard deck (C cover) meet the cover only at the side walls, 0.137 mm and 0.145 mm deep. The rear foot presses up to 0.091 mm into the sides of its slot, the front feet keep 0.29 mm of clearance and the release buttons more than 0.8 mm. With the lid closed the hinge cap reaches 10.18 mm from the hinge edge, 0.32 mm short of the cover's rear edge. Swept from 0° to 180° about the hinge axis, the top cover reaches 10.04 mm, 0.46 mm short of it.
 
 ## Test fit before the full print
 
-Print the test pieces in the same filament and with the same settings as the case, since the clip and latch details measure 0.05–0.50 mm.
+Print the test pieces in the same filament and with the same settings as the covers, since the clips and the grip measure 0.05–0.50 mm.
 
-1. **Corners** (5 g each). The edge is the HexaCover edge, so HexaCover test corners that already fit need no reprint. Otherwise fit each piece over its corner of the lid: the clip should click under the aluminium rim with moderate force, the plate should rest flat without rocking, and the clip should stay on the aluminium and off the black display bezel.
-2. **Latch coupon** (two pieces of 1 g). The coupon is a 28 × 58 mm strip of the seam with one latch each way. Push the pieces together on a flat table: each latch should click, the seam should close flat, and a firm pull should part the pieces again.
-3. **Ring** (18 g, or two halves of 9 g that latch together at the front and hinge bands). The ring checks the overall size, every clip and the notch at once. A ring that snaps on all round and stays put means the full print will fit. A ring that will not reach over the far side, or whose clips press on the bezel, shows shrinkage: measure its outer width (design 298.70 mm) and depth (232.07 mm) and set `SHRINK_COMP_XY` to design ÷ measured.
+1. **Ring of the top cover** (18 g). The ring checks the overall size, every clip and the notch at once. A ring that snaps on all round and stays put means the full print will fit. A ring that will not reach over the far side, or whose clips press on the bezel, shows shrinkage: measure its outer width (design 298.70 mm) and depth (232.07 mm) and set `SHRINK_COMP_XY` to design ÷ measured.
+2. **Frame of the bottom cover** (26 g). The frame keeps the walls, a 12 mm band of floor along the sides and the front, and the floor round the rear-foot slot. Press it onto the base like the full cover. The side walls should grip the base firmly over the top 4.5 mm of their height, the rear foot should enter its slot under light pressure and hold, and the side openings should line up with the ports, the card LEDs and the speakers. The frame's outer width is 298.83 mm and its length 219.58 mm by design.
 
 | observation | change |
 |---|---|
 | clip will not pass under the rim, plate lifted | `CLIP_GAP` 0.10 → 0.15 |
-| case rattles or lifts at the edges once snapped | `CLIP_GAP` 0.10 → 0.05 |
+| top cover rattles or lifts at the edges once snapped | `CLIP_GAP` 0.10 → 0.05 |
 | snap too stiff, wall whitens or cracks | `CLIP_ENGAGE` 0.25 → 0.20 |
-| ring too small or too large | `SHRINK_COMP_XY` = design ÷ measured |
-| tab will not enter the pocket, or the first layer jams | elephant-foot compensation 0.10 mm, then `LATCH_CLEAR` 0.12 → 0.15 |
-| latch clicks but rattles | `LATCH_CLEAR` 0.12 → 0.10 |
-| halves part too easily | `LATCH_BARB` 0.45 → 0.55, or `LATCH_RETURN_DEG` 60 → 75 for a permanent joint |
-| prong whitens or breaks on the way in | `LATCH_BARB` 0.45 → 0.38 |
-| seam stays open after the click | `LATCH_PLAY` 0.05 → 0.10 |
 | notch too tight for a fingertip | `NOTCH_WIDTH` 20 → 26, `NOTCH_KEEP` 1.0 → 0.5 |
+| ring or frame too small or too large | `SHRINK_COMP_XY` = design ÷ measured |
+| frame hard to press on, walls whiten | `WALL_GRIP` 0.15 → 0.10 |
+| frame slides off the base too easily | `WALL_GRIP` 0.15 → 0.20, or `FOOT_GRIP` 0.10 → 0.15 |
+| rear foot will not enter its slot | elephant-foot compensation 0.10 mm, then `FOOT_GRIP` 0.10 → 0.05 |
+| a port or speaker opening overlaps the cover's edge | `CARD_MARGIN`, `JACK_OPENING` or `SPEAKER_MARGIN` up by 0.5–1 mm |
 
 ## Printing in PETG with a matte face
 
-The STL files are already in print orientation, outer face on the bed. The clips and latches print without supports. Settings for a 0.4 mm nozzle:
+The STL files are already in print orientation, outer face on the bed. Neither cover needs supports. Settings for a 0.4 mm nozzle:
 
 | setting | value | reason |
 |---|---|---|
 | bed surface | textured PEI, cleaned with isopropyl alcohol | gives the matte outer face. Let the sheet cool before removing the part, as PETG releases from textured PEI once cold |
-| layer height | 0.12 mm, first layer 0.20 mm | places the clip's bearing face, 4.50 mm above the bed, within ±0.06 mm of its design height. Layers of 0.08, 0.10 or 0.16 mm also work. Layers of 0.20 mm can shift the face by 0.10 mm, the whole gap under the rim |
-| walls | 2 perimeters, Arachne wall generator | fills the 0.635 mm and 1.143 mm walls and the 1.40 mm prongs with perimeters only |
-| top and bottom | solid throughout, monotonic lines | the 1.00 mm plate prints fully solid |
+| layer height | 0.12 mm, first layer 0.20 mm | places the top cover's clip bearing face, 4.50 mm above the bed, within ±0.06 mm of its design height. Layers of 0.08, 0.10 or 0.16 mm also work. Layers of 0.20 mm can shift the face by 0.10 mm, the whole gap under the rim. The bottom cover has no height-critical detail and also prints at 0.20 mm |
+| walls | 2 perimeters, Arachne wall generator | fills the walls of 0.635, 1.00 and 1.143 mm with perimeters only |
+| top and bottom | solid throughout, monotonic lines | the 1.00 mm plate and floor print fully solid |
 | infill | 100 %, aligned rectilinear | sparse infill shows through translucent PETG |
-| nozzle temperature | 240 °C (235–245 °C within the spool's rating) | good layer bonding for the clips and prongs |
+| nozzle temperature | 240 °C (235–245 °C within the spool's rating) | good layer bonding for the clips and the gripping walls |
 | bed temperature | 80 °C first layer, 75 °C after | |
 | part cooling | off for 3 layers, then 20–30 % | raise to 40–50 % only if the clip chamfer sags |
 | speeds | first layer 20 mm/s, outer wall 40 mm/s, inner wall 60 mm/s, solid infill 80 mm/s | |
-| flow | calibrated value, no extra over-extrusion | extra flow eats the 0.40 mm edge clearance and the 0.12 mm latch clearance |
-| elephant-foot compensation | 0.10 mm | the first layer forms the latch outlines, and an uncompensated first layer closes the 0.12 mm clearance |
-| brim | brim ears at the four corners of the case, the halves and the ring, kept off the seam. No brim for the test corners and the coupon | a brim along the seam would fill the pockets |
+| flow | calibrated value, no extra over-extrusion | extra flow eats the 0.40 mm edge clearance of the top cover and the 0.10 mm gap of the bottom cover |
+| elephant-foot compensation | 0.10 mm | a wide first layer narrows the holes in the floor, and the rear-foot slot grips the rubber by only 0.10 mm per side |
+| brim | brim ears at the four corners of each part | |
 | seam | rear (hinge edge) | |
-| supports | none | the 45° gusset supports the clip, and the latch walls are vertical |
+| supports | none | a 45° gusset supports each clip of the top cover. The outer edges of the bottom cover slope at 45°, and its openings are open at the top, apart from the 2.5 mm LED holes, which bridge |
 | shrinkage compensation | `SHRINK_COMP_XY` in the script or the slicer's filament shrinkage, never both | see [Assumptions to confirm](#assumptions-to-confirm) |
 
-The one-piece case and the full ring need a bed of at least 299 × 233 mm. The halves measure 159.35 × 232.07 mm with their tabs and fit 256 × 256 mm beds, and 250 × 210 mm beds with the long side along X.
+Both covers need a bed larger than about 300 × 235 mm: the top cover measures 298.70 × 232.07 mm and the bottom cover 298.83 × 219.58 mm, both with a few millimetres to spare for the brim ears.
 
 ### Ordering from a print service
 
-The one-piece case needs a printer whose bed exceeds 299 × 233 mm with a few millimetres to spare, which rules out the common 256 × 256 mm machines, so check the largest part size a service accepts. Send the STL file with these notes:
+Both covers need a printer whose bed exceeds about 300 × 235 mm, which rules out the common 256 × 256 mm machines, so check the largest part size a service accepts. Send the STL files with these notes:
 
 - PETG, printed as the STL is oriented: outer face down, no supports, no scaling.
 - Textured PEI build plate for the matte outer face. A smooth plate or glass leaves the outer face glossy.
-- Layer height 0.12 mm (0.08, 0.10 or 0.16 mm also work), not 0.20 mm.
-- 100 % infill, so the plate prints solid.
+- Layer height 0.12 mm (0.08, 0.10 or 0.16 mm also work), not 0.20 mm, for the top cover.
+- 100 % infill, so the plate and the floor print solid.
+- Elephant-foot compensation of about 0.10 mm.
 
-A shrinkage compensation that the service has measured for its own PETG is welcome. If the case does not fit, measure its outer width and depth and set `SHRINK_COMP_XY` to design ÷ measured, with the design values 298.70 and 232.07 mm.
+A shrinkage compensation that the service has measured for its own PETG is welcome. If a cover does not fit, measure its outer width and depth and set `SHRINK_COMP_XY` to design ÷ measured, with the design values in [Files](#files).
 
 ## Assumptions to confirm
 
 These items cannot be measured from the CAD, so the script keeps neutral defaults until the test prints settle them.
 
-- **PETG shrinkage.** `SHRINK_COMP_XY` stays at 1.000. The clip tips clear the bezel by 0.05 mm per side, a margin that 0.034 % of shrinkage uses up, and each 0.1 % of shrinkage removes 0.15 mm of clearance per side. The ring measures the shrinkage of the actual filament and printer.
-- **Snap force of the clips.** As on HexaCover, the corners show whether the 0.25 mm snap feels right.
-- **Latch feel.** The latch forces are textbook estimates, and the stiffness and friction of PETG vary between brands. The coupon settles `LATCH_CLEAR`, `LATCH_BARB` and `LATCH_RETURN_DEG`.
+- **PETG shrinkage.** `SHRINK_COMP_XY` stays at 1.000. The clip tips of the top cover clear the bezel by 0.05 mm per side, a margin that 0.034 % of shrinkage uses up, and each 0.1 % of shrinkage removes 0.15 mm of clearance per side. On the bottom cover each 0.1 % of shrinkage adds 0.15 mm to the wall grip on each side, which doubles it. The test pieces measure the shrinkage of the actual filament and printer.
+- **Snap force of the clips.** As on HexaCover, the ring shows whether the 0.25 mm snap feels right.
+- **Grip of the bottom cover.** The wall push and the hold are textbook estimates, and the stiffness of PETG and its friction on anodised aluminium vary. The frame settles `WALL_GRIP` and `FOOT_GRIP`.
+- **Rubber of the rear foot.** The slot relies on the rubber giving way by 0.10 mm on each side. The CAD does not state the rubber's hardness.
 - **Notch size.** The 20 mm width and the 1.0 mm of skirt left in the notch are a first choice for a fingertip and keep the front clips close to the centre.
-- **The individual laptop.** A skin or sticker on the lid lifts the plate by its thickness and closes the 0.10 mm clip gap, so add the skin thickness to `CLIP_GAP`.
+- **The individual laptop.** A skin or sticker on the lid lifts the plate by its thickness and closes the 0.10 mm clip gap, so add the skin thickness to `CLIP_GAP`. A skin on the base's underside closes the 0.10 mm gap under the floor, so add its thickness to `BOT_CLEAR`.
 
 ## Mesh validation
 
-The script re-imports every exported STL and checks each file. All ten files are watertight, with no non-manifold, boundary or flipped edges, no degenerate faces, no self-intersections, outward normals and a single shell, in millimetres (one STL unit = 1 mm).
+The script re-imports every exported STL and checks each file. All four files are watertight, with no non-manifold, boundary or flipped edges, no degenerate faces, no self-intersections, outward normals and a single shell, in millimetres (one STL unit = 1 mm).
 
 | file | size X × Y × Z (mm) | triangles | PETG mass (g) | result |
 |---|---|---|---|---|
-| `FullCover_onepiece.stl` | 298.70 × 232.07 × 5.00 | 11260 | 93 | PASS |
-| `FullCover_split_left.stl` | 159.35 × 232.07 × 5.00 | 7026 | 46 | PASS |
-| `FullCover_split_right.stl` | 159.35 × 232.07 × 5.00 | 6886 | 46 | PASS |
-| `FullCover_testfit_front_corner.stl` | 60.00 × 60.00 × 5.00 | 2008 | 5 | PASS |
-| `FullCover_testfit_hinge_corner.stl` | 60.00 × 60.00 × 5.00 | 2296 | 5 | PASS |
-| `FullCover_testfit_ring.stl` | 298.70 × 232.07 × 5.00 | 12952 | 18 | PASS |
-| `FullCover_testfit_ring_left.stl` | 159.35 × 232.07 × 5.00 | 7144 | 9 | PASS |
-| `FullCover_testfit_ring_right.stl` | 149.35 × 232.07 × 5.00 | 6852 | 9 | PASS |
-| `FullCover_latch_coupon_left.stl` | 28.30 × 57.76 × 1.00 | 538 | 1 | PASS |
-| `FullCover_latch_coupon_right.stl` | 28.30 × 57.76 × 1.00 | 538 | 1 | PASS |
+| `FullCover_top.stl` | 298.70 × 232.07 × 5.00 | 11260 | 93 | PASS |
+| `FullCover_top_testring.stl` | 298.70 × 232.07 × 5.00 | 12952 | 18 | PASS |
+| `FullCover_bottom.stl` | 298.83 × 219.58 × 11.15 | 34208 | 80 | PASS |
+| `FullCover_bottom_testframe.stl` | 298.83 × 219.58 × 11.15 | 33064 | 26 | PASS |
 
-For each two-piece part the script also checks the halves against the whole before export. The halves of the case, the ring and the coupon do not overlap, and the material missing from the whole matches the designed clearance round the latches to 0.001 mm³ (87.379 mm³ for the seven latches of the case). Full numbers are in [`validation_report.md`](validation_report.md).
+Full numbers, with the bottom cover's fit against the base, are in [`validation_report.md`](validation_report.md).
 
 ## Previews
 
 | part | outer face | inside |
 |---|---|---|
-| one-piece case | <img src="snapshot/preview_onepiece_outer.png" width="380"> | <img src="snapshot/preview_onepiece_inner.png" width="380"> |
-| left half | <img src="snapshot/preview_split_left_outer.png" width="380"> | <img src="snapshot/preview_split_left_inner.png" width="380"> |
-| right half | <img src="snapshot/preview_split_right_outer.png" width="380"> | <img src="snapshot/preview_split_right_inner.png" width="380"> |
-| front test corner | <img src="snapshot/preview_testfit_front_corner_outer.png" width="380"> | <img src="snapshot/preview_testfit_front_corner_inner.png" width="380"> |
-| hinge test corner | <img src="snapshot/preview_testfit_hinge_corner_outer.png" width="380"> | <img src="snapshot/preview_testfit_hinge_corner_inner.png" width="380"> |
-| perimeter test ring | <img src="snapshot/preview_testfit_ring_outer.png" width="380"> | <img src="snapshot/preview_testfit_ring_inner.png" width="380"> |
-| ring, left half | <img src="snapshot/preview_testfit_ring_left_outer.png" width="380"> | <img src="snapshot/preview_testfit_ring_left_inner.png" width="380"> |
-| ring, right half | <img src="snapshot/preview_testfit_ring_right_outer.png" width="380"> | <img src="snapshot/preview_testfit_ring_right_inner.png" width="380"> |
-| latch coupon, left | <img src="snapshot/preview_latch_coupon_left_outer.png" width="380"> | <img src="snapshot/preview_latch_coupon_left_inner.png" width="380"> |
-| latch coupon, right | <img src="snapshot/preview_latch_coupon_right_outer.png" width="380"> | <img src="snapshot/preview_latch_coupon_right_inner.png" width="380"> |
+| top cover | <img src="snapshot/preview_top_outer.png" width="380"> | <img src="snapshot/preview_top_inner.png" width="380"> |
+| ring of the top cover | <img src="snapshot/preview_top_testring_outer.png" width="380"> | <img src="snapshot/preview_top_testring_inner.png" width="380"> |
+| bottom cover | <img src="snapshot/preview_bottom_outer.png" width="380"> | <img src="snapshot/preview_bottom_inner.png" width="380"> |
+| frame of the bottom cover | <img src="snapshot/preview_bottom_testframe_outer.png" width="380"> | <img src="snapshot/preview_bottom_testframe_inner.png" width="380"> |
 
 ## Method
 
-The script imports `HexaCover/framework13pro_case.py` as a library, without running it, and builds the one-piece case with its edge code around a plate without holes, the plate underside at Z = 0. A prism with the notch outline in the XZ plane, extruded through the front skirt, cuts the notch. Two prisms then split the case: each prism covers one side of the seam, and their boundaries along X = 0 trace the tabs, slits and pockets, so each cut leaves one half with its tabs and pockets. Blender's Manifold solver performs every cut. For each pair of halves the script checks that the halves do not overlap and that the volume missing from the whole equals the designed latch clearances. Every STL is re-imported and checked with the HexaCover mesh checks. The interference check and the hinge sweep used the trimesh analysis of HexaCover on the exported one-piece STL and Framework's CAD.
+**Top cover.** The script imports `HexaCover/framework13pro_case.py` as a library, without running it, and builds the cover with its edge code around a plate without holes. A prism with the notch outline, extruded through the front skirt, cuts the notch, and a box cut leaves the ring.
+
+**Base reference.** [`measure_base.py`](measure_base.py) reads the Pro CAD with OCP (Open CASCADE), meshes the base's aluminium bottom, the keyboard deck, the rubber feet and the release buttons with a chord tolerance of 0.02 mm and writes [`base_reference.json`](base_reference.json). The file holds the convex hull of the base's outer skin from 9.5 mm in front of the hinge edge to the front edge, without the foot bosses, and the features the openings follow: plan sections of the feet every 0.1 mm of height, the buttons, the intake slots, the screws, the card bays and the openings in the side walls.
+
+**Bottom cover.** The cavity is the intersection of about 25 000 half-spaces: one plane per face direction of the base's hull and per direction of a 1.5° grid on the sphere, each at the hull's support distance plus the clearance, and the two leaning planes of the side walls. The outer surface is the cavity grown by 1.00 mm in every direction up to 45° below the horizontal, cut by the floor's underside, the wall tops and the rear edge. Both solids are cut out plane by plane in double precision. Measured against the exact hull of the base grown by the clearance, the cavity is never smaller and at most 0.002 mm larger. Blender's Manifold solver then subtracts the cavity and the openings. The script samples the base's hull and measures every sample against the finished cover, and every STL is re-imported and checked with the HexaCover mesh checks. The checks against the CAD parts and the hinge sweep used trimesh on the exported STLs and Framework's CAD.
 
 ## Sources and licences
 
-- Fit reference: [FrameworkComputer/Framework-Laptop-13](https://github.com/FrameworkComputer/Framework-Laptop-13) (commit `9680262`), file `Framework Laptop 13 Pro CAD.stp`, with `Framework Laptop 13 CAD.stp` and the hinge assemblies for comparison. Framework Laptop 13 © Framework Computer Inc., licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The lid reference values are measurements of this CAD.
-- Edge: the profile code of HexaCover. The wall thicknesses (0.635 and 1.143 mm), the inner fillet (0.254 mm) and the hinge skirt depth (3.20 mm) keep the values measured on the MakerWorld *Framework 13 Hard Shell Top Case v1*. No geometry from that model's 3MF enters this script or its STL files.
-- Software: Blender 5.2.5 LTS (bpy, bmesh, Manifold boolean solver, Cycles), matplotlib for the latch drawing.
+- Fit reference: [FrameworkComputer/Framework-Laptop-13](https://github.com/FrameworkComputer/Framework-Laptop-13) (commit `9680262`), file `Framework Laptop 13 Pro CAD.stp`, with `Framework Laptop 13 CAD.stp` and the hinge assemblies for comparison. Framework Laptop 13 © Framework Computer Inc., licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The lid reference values are measurements of this CAD, and `base_reference.json` holds measurements of it under the same licence and attribution.
+- Edge: the profile code of HexaCover. The wall thicknesses (0.635 and 1.143 mm), the inner fillet (0.254 mm) and the hinge skirt depth (3.20 mm) keep the values measured on the MakerWorld *Framework 13 Hard Shell Top Case v1*. No geometry from that model's 3MF enters these scripts or their STL files.
+- Software: Blender 5.2.5 LTS (bpy, bmesh, Manifold boolean solver, Cycles), OCP with numpy, SciPy and Pillow for `measure_base.py`, ffmpeg for the turntable.

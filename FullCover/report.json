@@ -18,25 +18,31 @@
   "NOTCH_KEEP": 1.0,
   "NOTCH_RADIUS": 1.5,
   "NOTCH_CHAMFER": 0.6,
-  "SPLIT_X": 0.0,
-  "SEAM_GAP": 0.0,
-  "LATCH_COUNT": 7,
-  "LATCH_END": null,
-  "LATCH_LENGTH": 10.0,
-  "LATCH_HEAD": 3.0,
-  "LATCH_PRONG": 1.4,
-  "LATCH_SLIT": 1.0,
-  "LATCH_BARB": 0.45,
-  "LATCH_RETURN_DEG": 60.0,
-  "LATCH_CLEAR": 0.12,
-  "LATCH_PLAY": 0.05,
-  "LATCH_TIP_CLEAR": 0.3,
-  "SHRINK_COMP_XY": 1.0,
-  "TEST_SIZE": 60.0,
   "RING_BAND": 10.0,
-  "COUPON_MARGIN": 8.0
+  "BOT_T": 1.0,
+  "BOT_CLEAR": 0.1,
+  "WALL_TOP": -0.5,
+  "WALL_GRIP": 0.15,
+  "WALL_GRIP_FROM": -8.0,
+  "REAR_Z": 10.5,
+  "FOOT_GRIP": 0.1,
+  "FOOT_CLEAR": 0.3,
+  "CARD_CLEAR": 0.3,
+  "CARD_MARGIN": 0.5,
+  "PORT_INSET": 0.3,
+  "JACK_OPENING": 12.0,
+  "SPEAKER_MARGIN": 1.0,
+  "LED_HOLE_D": 2.5,
+  "BUTTON_HOLE_X": 11.0,
+  "BUTTON_HOLE_Z": 10.0,
+  "INTAKE_MARGIN": 2.0,
+  "SCREW_POCKET_D": 7.0,
+  "SCREW_POCKET_DEPTH": 0.4,
+  "FRAME_BAND": 12.0,
+  "FRAME_REAR": 37.0,
+  "SHRINK_COMP_XY": 1.0
  },
- "derived": {
+ "derived_top": {
   "lead": 0.25,
   "gusset": 0.4,
   "R_cav": 7.4,
@@ -47,226 +53,161 @@
   ],
   "x_lip_start": 129.8,
   "y_cav": 114.89,
-  "latch_end": 110.4615,
-  "latches": [
-   [
-    -110.4615,
-    1
-   ],
-   [
-    -73.64099999999999,
-    -1
-   ],
-   [
-    -36.820499999999996,
-    1
-   ],
-   [
-    0.0,
-    -1
-   ],
-   [
-    36.82050000000001,
-    1
-   ],
-   [
-    73.64100000000002,
-    -1
-   ],
-   [
-    110.4615,
-    1
-   ]
-  ],
   "z_skirt_front": -4.0,
   "notch_y_inner": -113.89
  },
- "latch": {
-  "tab_outline": [
-   [
-    -1.0,
-    -1.9
-   ],
-   [
-    7.0,
-    -1.9
-   ],
-   [
-    7.259807621135332,
-    -2.35
-   ],
-   [
-    7.659807621135332,
-    -2.35
-   ],
-   [
-    10.0,
-    -1.0
-   ],
-   [
-    10.0,
-    -0.5
-   ],
-   [
-    1.0,
-    -0.5
-   ],
-   [
-    0.8086582838174551,
-    -0.46193976625564337
-   ],
-   [
-    0.6464466094067263,
-    -0.3535533905932738
-   ],
-   [
-    0.5380602337443566,
-    -0.19134171618254492
-   ],
-   [
-    0.5,
-    -3.061616997868383e-17
-   ],
-   [
-    0.5380602337443566,
-    0.19134171618254486
-   ],
-   [
-    0.6464466094067263,
-    0.35355339059327373
-   ],
-   [
-    0.8086582838174551,
-    0.46193976625564337
-   ],
-   [
-    0.9999999999999999,
-    0.5
-   ],
-   [
-    10.0,
-    0.5
-   ],
-   [
-    10.0,
-    1.0
-   ],
-   [
-    7.659807621135332,
-    2.35
-   ],
-   [
-    7.259807621135332,
-    2.35
-   ],
-   [
-    7.0,
-    1.9
-   ],
-   [
-    -1.0,
-    1.9
-   ]
-  ],
-  "pocket_outline": [
-   [
-    -1.0,
-    -2.02
-   ],
-   [
-    7.019282032302755,
-    -2.02
-   ],
-   [
-    7.279089653438088,
-    -2.47
-   ],
-   [
-    7.6919386293317835,
-    -2.47
-   ],
-   [
-    10.3,
-    -0.9654729012021515
-   ],
-   [
-    10.3,
-    0.9654729012021515
-   ],
-   [
-    7.691938629331783,
-    2.47
-   ],
-   [
-    7.279089653438088,
-    2.47
-   ],
-   [
-    7.019282032302756,
-    2.02
-   ],
-   [
-    -1.0,
-    2.02
-   ]
-  ],
-  "neck_width": 3.8,
-  "head_width": 4.7,
-  "tip_width": 2.0,
-  "throat_width": 4.04,
-  "chamber_width": 4.94,
-  "pocket_depth": 10.3,
-  "pocket_half": 2.47,
-  "barb_u": 7.0,
-  "deflection": 0.33,
-  "slit_margin": 0.33999999999999997,
-  "lead_len": 2.3401923788646677,
-  "lead_deg": 29.979600556945375,
-  "prong_len": 6.459807621135332,
-  "strain": 0.016607110126084474,
-  "prong_force_N": 1.6796132721057102,
-  "insert_N": 3.5620886157182015,
-  "retain_N": 14.209691090610459,
-  "gap_area": 12.482690307261729
+ "derived_bottom": {
+  "x_wall": 148.315,
+  "y_floor": -10.65,
+  "y_under": -11.65,
+  "x_out": 149.415,
+  "z_out": 230.07999999999998,
+  "lean_k": 0.03333333333333333,
+  "grip_contact_y": -5.0,
+  "wall_height": 11.15,
+  "grip_strain": 0.0018098091656779743,
+  "grip_N_per_mm": 0.05410490779306351,
+  "lid_sweep_z": 10.042997131347661
  },
- "coupon_latches": [
-  3,
-  4
- ],
- "case_frame": {
-  "plate_underside_z": 0.0,
-  "plate_top_z": 1.0,
-  "print_transform": "x_print = -x + cx, y_print = y + cy, z_print = z_top - z (rotation 180 deg about Y, XY recentred per part)"
+ "bottom_build": {
+  "cavity_planes": 25485,
+  "outer_planes": 20099,
+  "cut_outs": [
+   "front foot",
+   "front foot",
+   "rear foot",
+   "release button",
+   "release button",
+   "intake window",
+   "screw pocket",
+   "screw pocket",
+   "screw pocket",
+   "card bay",
+   "card bay",
+   "card bay",
+   "card bay",
+   "card bay",
+   "card bay",
+   "card bay",
+   "card bay",
+   "audio jack",
+   "speaker",
+   "LED",
+   "speaker",
+   "LED"
+  ],
+  "foot_openings": {
+   "front foot 0": {
+    "rubber_at_floor": [
+     26.97200000000001,
+     5.97199999999998
+    ],
+    "opening": [
+     27.57200000000001,
+     6.57199999999998
+    ]
+   },
+   "front foot 1": {
+    "rubber_at_floor": [
+     26.97200000000001,
+     5.972000000000008
+    ],
+    "opening": [
+     27.57200000000001,
+     6.572000000000008
+    ]
+   },
+   "rear foot 2": {
+    "rubber_at_floor": [
+     224.972,
+     5.971999999999998
+    ],
+    "opening": [
+     224.77200000000002,
+     5.771999999999998
+    ]
+   }
+  },
+  "screw_pockets": [
+   {
+    "x": 0.0,
+    "z": 18.89,
+    "bottom_y": -10.922926330566407,
+    "floor_left": 0.7270736694335938
+   },
+   {
+    "x": 131.6,
+    "z": 211.6,
+    "bottom_y": -11.050005340576172,
+    "floor_left": 0.5999946594238281
+   },
+   {
+    "x": -131.6,
+    "z": 211.6,
+    "bottom_y": -11.050009155273438,
+    "floor_left": 0.5999908447265625
+   }
+  ],
+  "seconds": 16.760600805282593
  },
- "pairs": [
-  {
-   "pair": "split",
-   "latches": 7,
-   "overlap_mm3": 0.0,
-   "missing_mm3": 87.37885956505488,
-   "expected_missing_mm3": 87.3788321508321,
-   "ok": true
-  },
-  {
-   "pair": "ring",
-   "latches": 2,
-   "overlap_mm3": 0.0,
-   "missing_mm3": 24.96536871677654,
-   "expected_missing_mm3": 24.965380614523458,
-   "ok": true
-  },
-  {
-   "pair": "coupon",
-   "latches": 2,
-   "overlap_mm3": 0.0,
-   "missing_mm3": 24.965396008305106,
-   "expected_missing_mm3": 24.965380614523458,
-   "ok": true
+ "bottom_fit": {
+  "samples": 200000,
+  "near_cover": 97379,
+  "inside": 1245,
+  "max_depth": 0.14502373337745667,
+  "min_gap": 0.0999908447265625,
+  "outside_lean_zone": 0,
+  "inside_abs_x": [
+   148.199965949614,
+   148.31500244140625
+  ],
+  "inside_y": [
+   -4.996917202333097,
+   -0.5003266688142074
+  ]
+ },
+ "frames": {
+  "case_frame": "X width, Y depth (front -), Z up; Z = 0 at the lid top face",
+  "cad_to_case": "X = x, Y = 114.490 - z, Z = y - 5.10",
+  "case_to_print": "p_print = R p_case + offset, R = rotation about Y by the given angle",
+  "parts": {
+   "FullCover_top": {
+    "rotation_about_Y_deg": 180,
+    "offset": [
+     0.0,
+     0.0,
+     1.0000128746032715
+    ]
+   },
+   "FullCover_top_testring": {
+    "rotation_about_Y_deg": 180,
+    "offset": [
+     0.0,
+     0.0,
+     1.0000128746032715
+    ]
+   },
+   "FullCover_bottom": {
+    "rotation_about_Y_deg": 0,
+    "offset": [
+     0.0,
+     5.8000030517578125,
+     16.75
+    ]
+   },
+   "FullCover_bottom_testframe": {
+    "rotation_about_Y_deg": 0,
+    "offset": [
+     0.0,
+     5.8000030517578125,
+     16.75
+    ]
+   }
   }
- ],
+ },
  "validation": [
   {
-   "part": "FullCover_onepiece.stl",
+   "part": "FullCover_top.stl",
    "verts": 5632,
    "faces": 11260,
    "edges": 16890,
@@ -290,103 +231,7 @@
    "ok": true
   },
   {
-   "part": "FullCover_split_left.stl",
-   "verts": 3515,
-   "faces": 7026,
-   "edges": 10539,
-   "non_manifold_edges": 0,
-   "boundary_edges": 0,
-   "loose_verts": 0,
-   "flipped_edges": 0,
-   "degenerate_faces": 0,
-   "volume_mm3": 36529.42807941605,
-   "normals_outward": true,
-   "shells": 1,
-   "euler": 2,
-   "self_intersections": 0,
-   "size_mm": [
-    159.35000610351562,
-    232.0659942626953,
-    5.000013828277588
-   ],
-   "mass_g_petg": 46.39237366085838,
-   "watertight": true,
-   "ok": true
-  },
-  {
-   "part": "FullCover_split_right.stl",
-   "verts": 3445,
-   "faces": 6886,
-   "edges": 10329,
-   "non_manifold_edges": 0,
-   "boundary_edges": 0,
-   "loose_verts": 0,
-   "flipped_edges": 0,
-   "degenerate_faces": 0,
-   "volume_mm3": 36460.85604043955,
-   "normals_outward": true,
-   "shells": 1,
-   "euler": 2,
-   "self_intersections": 0,
-   "size_mm": [
-    159.35000610351562,
-    232.0659942626953,
-    5.000012397766113
-   ],
-   "mass_g_petg": 46.30528717135822,
-   "watertight": true,
-   "ok": true
-  },
-  {
-   "part": "FullCover_testfit_front_corner.stl",
-   "verts": 1006,
-   "faces": 2008,
-   "edges": 3012,
-   "non_manifold_edges": 0,
-   "boundary_edges": 0,
-   "loose_verts": 0,
-   "flipped_edges": 0,
-   "degenerate_faces": 0,
-   "volume_mm3": 4041.5167468555537,
-   "normals_outward": true,
-   "shells": 1,
-   "euler": 2,
-   "self_intersections": 0,
-   "size_mm": [
-    60.00000762939453,
-    59.999996185302734,
-    5.000005722045898
-   ],
-   "mass_g_petg": 5.132726268506554,
-   "watertight": true,
-   "ok": true
-  },
-  {
-   "part": "FullCover_testfit_hinge_corner.stl",
-   "verts": 1150,
-   "faces": 2296,
-   "edges": 3444,
-   "non_manifold_edges": 0,
-   "boundary_edges": 0,
-   "loose_verts": 0,
-   "flipped_edges": 0,
-   "degenerate_faces": 0,
-   "volume_mm3": 3978.372287603303,
-   "normals_outward": true,
-   "shells": 1,
-   "euler": 2,
-   "self_intersections": 0,
-   "size_mm": [
-    60.00000762939453,
-    59.999996185302734,
-    5.0
-   ],
-   "mass_g_petg": 5.052532805256195,
-   "watertight": true,
-   "ok": true
-  },
-  {
-   "part": "FullCover_testfit_ring.stl",
+   "part": "FullCover_top_testring.stl",
    "verts": 6476,
    "faces": 12952,
    "edges": 19428,
@@ -410,98 +255,50 @@
    "ok": true
   },
   {
-   "part": "FullCover_testfit_ring_left.stl",
-   "verts": 3574,
-   "faces": 7144,
-   "edges": 10716,
+   "part": "FullCover_bottom.stl",
+   "verts": 17090,
+   "faces": 34208,
+   "edges": 51312,
    "non_manifold_edges": 0,
    "boundary_edges": 0,
    "loose_verts": 0,
    "flipped_edges": 0,
    "degenerate_faces": 0,
-   "volume_mm3": 7043.51977389161,
+   "volume_mm3": 63084.421070883414,
    "normals_outward": true,
    "shells": 1,
-   "euler": 2,
+   "euler": -14,
    "self_intersections": 0,
    "size_mm": [
-    159.35000610351562,
-    232.0659942626953,
-    5.000013828277588
+    298.8299865722656,
+    219.5800018310547,
+    11.149999618530273
    ],
-   "mass_g_petg": 8.945270112842346,
+   "mass_g_petg": 80.11721476002194,
    "watertight": true,
    "ok": true
   },
   {
-   "part": "FullCover_testfit_ring_right.stl",
-   "verts": 3428,
-   "faces": 6852,
-   "edges": 10278,
+   "part": "FullCover_bottom_testframe.stl",
+   "verts": 16526,
+   "faces": 33064,
+   "edges": 49596,
    "non_manifold_edges": 0,
    "boundary_edges": 0,
    "loose_verts": 0,
    "flipped_edges": 0,
    "degenerate_faces": 0,
-   "volume_mm3": 6906.383749878151,
+   "volume_mm3": 20406.212918234476,
    "normals_outward": true,
    "shells": 1,
-   "euler": 2,
+   "euler": -6,
    "self_intersections": 0,
    "size_mm": [
-    149.35000610351562,
-    232.0659942626953,
-    5.000012397766113
+    298.8299865722656,
+    219.5800018310547,
+    11.149999618530273
    ],
-   "mass_g_petg": 8.771107362345253,
-   "watertight": true,
-   "ok": true
-  },
-  {
-   "part": "FullCover_latch_coupon_left.stl",
-   "verts": 271,
-   "faces": 538,
-   "edges": 807,
-   "non_manifold_edges": 0,
-   "boundary_edges": 0,
-   "loose_verts": 0,
-   "flipped_edges": 0,
-   "degenerate_faces": 0,
-   "volume_mm3": 1044.5344145382362,
-   "normals_outward": true,
-   "shells": 1,
-   "euler": 2,
-   "self_intersections": 0,
-   "size_mm": [
-    28.299999237060547,
-    57.76049995422363,
-    1.000002384185791
-   ],
-   "mass_g_petg": 1.32655870646356,
-   "watertight": true,
-   "ok": true
-  },
-  {
-   "part": "FullCover_latch_coupon_right.stl",
-   "verts": 271,
-   "faces": 538,
-   "edges": 807,
-   "non_manifold_edges": 0,
-   "boundary_edges": 0,
-   "loose_verts": 0,
-   "flipped_edges": 0,
-   "degenerate_faces": 0,
-   "volume_mm3": 1044.534397331862,
-   "normals_outward": true,
-   "shells": 1,
-   "euler": 2,
-   "self_intersections": 0,
-   "size_mm": [
-    28.299999237060547,
-    57.76049995422363,
-    1.000002384185791
-   ],
-   "mass_g_petg": 1.3265586846114648,
+   "mass_g_petg": 25.915890406157786,
    "watertight": true,
    "ok": true
   }

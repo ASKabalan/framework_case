@@ -1,0 +1,8 @@
+# Original MakerWorld model (MakerWorld Exclusive License) and the meshes derived from it:
+# keep them local, regenerate the STLs with output/framework13pro_case.py
+input/*.3mf
+output/*.stl
+
+# Blender and Python by-products
+*.blend1
+__pycache__/

@@ -78,7 +78,7 @@ def panel_outline(ax):
     ax.text(0, 32, 'camera 1.5 m above', ha='center', va='top', fontsize=FS - 1, color=CAM)
     for cy, lab in ((-D / 2, 'P05 lid\nP07 base'), (D / 2, 'P06 lid\nP08 base')):
         sy = 1 if cy < 0 else -1
-        card(ax, -W / 2 + 10, cy + 10 if sy > 0 else cy - 10 - CARD[1])
+        card(ax, -W / 2 + 10, cy + 10 if sy > 0 else cy - 10 - CARD[0], w=CARD[1], h=CARD[0])
         cx, cc = -W / 2 + 22, cy + sy * 22
         ax.add_patch(Circle((cx, cc), 46, fc='none', ec=CAM, lw=1.6, ls='--', zorder=6))
         eye(ax, cx, cc, 7.0)
@@ -89,15 +89,18 @@ def panel_outline(ax):
 def panel_sides(ax):
     plan(ax, inside=True)
     off = 9
-    ruler(ax, -W / 2 - off, D / 2, -W / 2 - off, D / 2 - 300)
-    ruler(ax, W / 2 + off, D / 2, W / 2 + off, D / 2 - 300)
-    ruler(ax, -W / 2, -D / 2 - off, -W / 2 + 300, -D / 2 - off)
-    ruler(ax, -W / 2, D / 2 + off + 5, -W / 2 + 300, D / 2 + off + 5)
-    for (x0, y0, x1, y1, lab, ha, va) in ((-W / 2 - 105, 20, -W / 2 - 18, 20, 'P09', 'right', 'center'),
-                                          (W / 2 + 105, 20, W / 2 + 18, 20, 'P10', 'left', 'center'),
-                                          (-W / 4, -D / 2 - 100, -W / 4, -D / 2 - 18, 'P11', 'center', 'top'),
-                                          (W / 4, -D / 2 - 100, W / 4, -D / 2 - 18, 'P12', 'center', 'top'),
-                                          (W / 4 + 40, D / 2 + 105, W / 4 + 40, D / 2 + 24, 'P13', 'center', 'bottom')):
+    ruler(ax, -W / 2 - off, D / 2, -W / 2 - off, D / 2 - 300)              # P09: 0 at the rear end
+    ruler(ax, W / 2 + off, -D / 2, W / 2 + off, -D / 2 + 300)              # P10: 0 at the front end
+    ruler(ax, -W / 2, -D / 2 - off, -W / 2 + 300, -D / 2 - off)            # P11: 0 at the left end
+    ruler(ax, W / 2, D / 2 + off + 5, W / 2 - 300, D / 2 + off + 5)        # P13: 0 at the right end
+    for x, y, w, h in ((-W / 2 - 2, -D / 2 - 64, 4, 54), (W / 2 - 2, -D / 2 - 64, 4, 54),
+                       (-W / 2 - 64, -D / 2 - 2, 54, 4), (W / 2 + 10, -D / 2 - 2, 54, 4), (-W / 2 - 64, D / 2 - 2, 54, 4)):
+        card(ax, x, y, w, h)                                               # upright cards, seen from above
+    for (x0, y0, x1, y1, lab, ha, va) in ((-W / 2 - 105, -32, -W / 2 - 18, -32, 'P09', 'right', 'center'),
+                                          (W / 2 + 105, -32, W / 2 + 18, -32, 'P10', 'left', 'center'),
+                                          (-W / 4 - 32, -D / 2 - 100, -W / 4 - 32, -D / 2 - 18, 'P11', 'center', 'top'),
+                                          (W / 4 + 32, -D / 2 - 100, W / 4 + 32, -D / 2 - 18, 'P12', 'center', 'top'),
+                                          (-32, D / 2 + 105, -32, D / 2 + 24, 'P13', 'center', 'bottom')):
         sight(ax, x0, y0, x1, y1)
         ax.text(x0 + (-6 if ha == 'right' else 6 if ha == 'left' else 0),
                 y0 + (-6 if va == 'top' else 6 if va == 'bottom' else 0),
@@ -138,6 +141,8 @@ def panel_edges(ax):
     ax.text(-68, 10 * s - 9, '30 cm', ha='center', va='top', fontsize=FS - 1, color=CAM)
     eye(ax, D / 2, 6.0 * s, 7.0)
     ax.text(D / 2 + 12, 6.0 * s, 'P16', ha='left', va='center', fontsize=FS, color=CAM, fontweight='bold')
+    ax.text(-150, -30, 'P16: the sheet stands beyond the right side', ha='left', va='top',
+            fontsize=FS - 1, color='#6b6f75')
     ax.text(330, -32, 'heights × %d' % VEX, ha='right', va='top', fontsize=FS - 2, color='#6b6f75', style='italic')
     frame(ax, (-185, 345), (-55, 240), '(c) Edges against the light')
 
@@ -155,18 +160,19 @@ def panel_hinge(ax):
         quad = [(hx, hy), (hx + ux * LID_D, hy + uy * LID_D),
                 (hx + ux * LID_D + nx * t, hy + uy * LID_D + ny * t), (hx + nx * t, hy + ny * t)]
         ax.add_patch(Polygon(quad, closed=True, fc=BODY, ec=EDGE, lw=1.4, zorder=3))
-        ax.text(hx + ux * (LID_D + 18), hy + uy * (LID_D + 18), lab, ha='center', va='center',
-                fontsize=FS, color=CAM, fontweight='bold')
-    ruler(ax, D, 4.5, D - 300, 4.5, lw=2.0)
+        ax.text(hx + ux * (LID_D + 18), hy + uy * (LID_D + 18) + (14 if ang == 180 else 0), lab, ha='center',
+                va='center', fontsize=FS, color=CAM, fontweight='bold')
+    card(ax, -64, 0, 54, 85.6)
+    ax.text(-37, 90, 'card', ha='center', va='bottom', fontsize=FS - 1, color='#9a520a')
     ax.text(D / 2 - 20, 16, 'base, taped to the table', ha='center', va='bottom', fontsize=FS - 1, color=EDGE)
     for zt in (12.0, D - 40.0):
         ax.add_patch(Rectangle((zt - 7, -4), 14, 8, fc='#f1e3b0', ec='#b8a66a', lw=1.0, zorder=4))
     ax.text(12, -9, 'tape', ha='center', va='top', fontsize=FS - 1, color='#8b7a3a')
     ax.text(110, -9, 'front', ha='center', va='top', fontsize=FS - 1, color=EDGE)
     eye(ax, D - 42, 120, 8.0)
-    ax.text(D - 60, 120, 'camera 60 cm\nleft of the laptop,\nlens at hinge height', ha='right', va='center',
+    ax.text(D - 60, 120, 'phone 60 cm\nleft of the laptop,\nlens at hinge height', ha='right', va='center',
             fontsize=FS - 1, color=CAM)
-    frame(ax, (-60, D + LID_D + 45), (-40, 275), '(d) Hinge')
+    frame(ax, (-75, D + LID_D + 45), (-40, 275), '(d) Hinge')
 
 
 def legend(fig):

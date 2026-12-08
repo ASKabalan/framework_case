@@ -6,3 +6,6 @@ HexaCover/stls/*.stl
 # Blender and Python by-products
 *.blend1
 __pycache__/
+
+# Photos of the laptop for the Vivobook measurements: numbers only go into git, never the photos
+VivobookS15/photos/

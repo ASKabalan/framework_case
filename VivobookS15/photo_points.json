@@ -61,6 +61,14 @@
    }
   }
  },
+ "lid_rear": {
+  "shot": "P01",
+  "ends": [145, 165],
+  "middle": 100,
+  "h_base": -5.2,
+  "h_base_note": "the lid's silhouette 1.2 mm below its top, the base's 0.5 mm below its top, 5.2 mm lower",
+  "note": "The lid's rear edge along the rear side of the top view: its set-back between the hinges, and the base's rear edge seen behind it."
+ },
  "corners": {
   "P05": {
    "part": "lid",
@@ -280,6 +288,28 @@
    }
   }
  },
+ "rear_view": {
+  "shot": "P13",
+  "note": "Rear face from about 45 deg above, ruler in front. The image's left is the laptop's right. Columns and rows are pixels of the full frame.",
+  "seams": [1215, 1312, 3543, 3639],
+  "seams_note": "dark seams round the two hinge knuckles, laptop's right to left: outer, inner, inner, outer",
+  "seam_rows": [1470, 1495],
+  "corner_cols": [[1100, 1196], [3656, 3750]],
+  "face_top_rows": [1455, 1475],
+  "face_bottom_rows": [1508, 1527],
+  "y_face": [0.44, 9.7],
+  "y_face_note": "heights of the base's rear face edges in this view: the bottom silhouette on the lower rounding (r 1.5 seen from about 45 deg) and the top edge under the lid's display edge (base rear 10.0 minus 0.3)",
+  "slot_line": [[1350, 1508], [3520, 1512]],
+  "gap_px": 20,
+  "slot_min_px": 60,
+  "highlight_rows": [1392, 1440],
+  "full_x": 140,
+  "full_x_max": 168,
+  "set_back_x": 100,
+  "setback_note": "The highlight on the lid's top rear edge lies higher in the image between the hinges than at the corners: the lid's rear edge is set back there. full_x and set_back_x (mm) select the two states."
+ },
+ "side_edge_drop": 0.2,
+ "side_edge_drop_note": "In the side views, the base's top edge shows as the change from the lid's dark display edge to the light face, 0.2 mm below the deck on the top rounding.",
  "decisions": {
   "_note": "Values that combine several photos, the maker's figures and the user's answers. Each carries its evidence.",
   "thickness": {
@@ -306,8 +336,7 @@
    "height": {"v": 1.5, "sd": 0.7, "status": "assumed", "src": "height of the rubber feet below the underside. The photos show the feet from above and from 26 deg, where their height is not readable. The kit's step gauge reads it."}
   },
   "ports": {
-   "z_offset": {"v": 0.35, "sd": 0.5, "status": "photo", "src": "the side views measure from the lid's rear edge, half the difference of the lid's and the base's depths from the base's rear"},
-   "y_centre": {"v": 4.8, "sd": 1.5, "status": "assumed", "src": "centre of the flat band of the side (between the rounded edges). The side views fix each opening along the side and its height, and leave its height above the underside open: the kit's base frame carries ticks to measure it."}
+   "z_offset": {"v": 0.35, "sd": 0.5, "status": "photo", "src": "the side views measure from the lid's rear edge, half the difference of the lid's and the base's depths from the base's rear"}
   }
  },
  "answers": {"gap": "at the front middle 3 sheets start to rub and 5 go in hard. Towards the sides no sheet passes.", "lay_flat": "the rear of the base lifts when the lid opens to 180 deg", "screws": "all flush or sunk", "front_strip": "the white strip on the lid's front edge is factory film and comes off", "label": "S5506WA, silver"},

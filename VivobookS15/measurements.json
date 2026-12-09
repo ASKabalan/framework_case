@@ -192,60 +192,93 @@
   }
  },
  "openings": {
-  "y_centre": {"v": 4.8, "sd": 1.5, "status": "assumed", "src": "centre of the flat band of the side (between the rounded edges). The side views fix each opening along the side and its height, and leave its height above the underside open: the kit's base frame carries ticks to measure it."},
   "hdmi": {
    "face": "left",
    "z_rear": {"v": 25.59, "sd": 0.8, "src": "P09: oblique side view, focal length x1.04", "status": "photo"},
    "z_front": {"v": 40.37, "sd": 0.8, "src": "P09: as z_rear", "status": "photo"},
-   "height": {"v": 4.64, "sd": 0.5, "src": "P09: height of the opening on the side face", "status": "photo"}
+   "height": {"v": 4.64, "sd": 0.5, "src": "P09: height of the opening on the side face", "status": "photo"},
+   "y_centre": {"v": 5.23, "sd": 0.7, "src": "P09: 4.30 mm below the base's top edge on the face (the deck at the sides, 9.7 mm, minus 0.2), measured as a difference of heights on the face", "status": "photo"}
   },
   "usb_c_1": {
    "face": "left",
    "z_rear": {"v": 48.69, "sd": 0.8, "src": "P09: oblique side view, focal length x1.04", "status": "photo"},
    "z_front": {"v": 57.89, "sd": 0.8, "src": "P09: as z_rear", "status": "photo"},
-   "height": {"v": 2.81, "sd": 0.5, "src": "P09: height of the opening on the side face", "status": "photo"}
+   "height": {"v": 2.81, "sd": 0.5, "src": "P09: height of the opening on the side face", "status": "photo"},
+   "y_centre": {"v": 6.07, "sd": 0.7, "src": "P09: 3.29 mm below the base's top edge on the face (the deck at the sides, 9.6 mm, minus 0.2), measured as a difference of heights on the face", "status": "photo"}
   },
   "usb_c_2": {
    "face": "left",
    "z_rear": {"v": 63.52, "sd": 0.8, "src": "P09: oblique side view, focal length x1.04", "status": "photo"},
    "z_front": {"v": 72.13, "sd": 0.8, "src": "P09: as z_rear", "status": "photo"},
-   "height": {"v": 2.81, "sd": 0.5, "src": "P09: height of the opening on the side face", "status": "photo"}
+   "height": {"v": 2.81, "sd": 0.5, "src": "P09: height of the opening on the side face", "status": "photo"},
+   "y_centre": {"v": 5.79, "sd": 0.7, "src": "P09: 3.45 mm below the base's top edge on the face (the deck at the sides, 9.4 mm, minus 0.2), measured as a difference of heights on the face", "status": "photo"}
   },
   "microsd": {
    "face": "left",
    "z_rear": {"v": 82.04, "sd": 0.8, "src": "P09: oblique side view, focal length x1.04", "status": "photo"},
    "z_front": {"v": 94.18, "sd": 0.8, "src": "P09: as z_rear", "status": "photo"},
-   "height": {"v": 2.11, "sd": 0.5, "src": "P09: height of the opening on the side face", "status": "photo"}
+   "height": {"v": 2.11, "sd": 0.5, "src": "P09: height of the opening on the side face", "status": "photo"},
+   "y_centre": {"v": 4.93, "sd": 0.7, "src": "P09: 4.15 mm below the base's top edge on the face (the deck at the sides, 9.3 mm, minus 0.2), measured as a difference of heights on the face", "status": "photo"}
   },
   "audio": {
    "face": "left",
    "z_rear": {"v": 101.3, "sd": 0.8, "src": "P09: oblique side view, focal length x1.04", "status": "photo"},
    "z_front": {"v": 106.33, "sd": 0.8, "src": "P09: as z_rear", "status": "photo"},
-   "height": {"v": 5.92, "sd": 0.5, "src": "P09: height of the opening on the side face", "status": "photo"}
+   "height": {"v": 5.92, "sd": 0.5, "src": "P09: height of the opening on the side face", "status": "photo"},
+   "y_centre": {"v": 4.67, "sd": 0.7, "src": "P09: 4.28 mm below the base's top edge on the face (the deck at the sides, 9.2 mm, minus 0.2), measured as a difference of heights on the face", "status": "photo"}
   },
   "usb_a_2": {
    "face": "right",
    "z_rear": {"v": 23.53, "sd": 0.8, "src": "P10: oblique side view, focal length x1.04", "status": "photo"},
    "z_front": {"v": 37.11, "sd": 0.8, "src": "P10: as z_rear", "status": "photo"},
-   "height": {"v": 5.67, "sd": 0.5, "src": "P10: height of the opening on the side face", "status": "photo"}
+   "height": {"v": 5.67, "sd": 0.5, "src": "P10: height of the opening on the side face", "status": "photo"},
+   "y_centre": {"v": 5.04, "sd": 0.7, "src": "P10: 4.51 mm below the base's top edge on the face (the deck at the sides, 9.8 mm, minus 0.2), measured as a difference of heights on the face", "status": "photo"}
   },
   "usb_a_1": {
    "face": "right",
    "z_rear": {"v": 44.12, "sd": 0.8, "src": "P10: oblique side view, focal length x1.04", "status": "photo"},
    "z_front": {"v": 57.49, "sd": 0.8, "src": "P10: as z_rear", "status": "photo"},
-   "height": {"v": 5.65, "sd": 0.5, "src": "P10: height of the opening on the side face", "status": "photo"}
+   "height": {"v": 5.65, "sd": 0.5, "src": "P10: height of the opening on the side face", "status": "photo"},
+   "y_centre": {"v": 5.18, "sd": 0.7, "src": "P10: 4.20 mm below the base's top edge on the face (the deck at the sides, 9.6 mm, minus 0.2), measured as a difference of heights on the face", "status": "photo"}
   },
   "led_power": {
    "face": "right",
    "z_rear": {"v": 61.97, "sd": 0.8, "src": "P10: oblique side view, focal length x1.04", "status": "photo"},
    "z_front": {"v": 63.18, "sd": 0.8, "src": "P10: as z_rear", "status": "photo"},
-   "height": {"v": 1.52, "sd": 0.5, "src": "P10: height of the opening on the side face", "status": "photo"}
+   "height": {"v": 1.52, "sd": 0.5, "src": "P10: height of the opening on the side face", "status": "photo"},
+   "y_centre": {"v": 4.51, "sd": 0.7, "src": "P10: 4.78 mm below the base's top edge on the face (the deck at the sides, 9.5 mm, minus 0.2), measured as a difference of heights on the face", "status": "photo"}
   },
   "led_battery": {
    "face": "right",
    "z_rear": {"v": 69.38, "sd": 0.8, "src": "P10: oblique side view, focal length x1.04", "status": "photo"},
    "z_front": {"v": 70.57, "sd": 0.8, "src": "P10: as z_rear", "status": "photo"},
-   "height": {"v": 1.52, "sd": 0.5, "src": "P10: height of the opening on the side face", "status": "photo"}
+   "height": {"v": 1.52, "sd": 0.5, "src": "P10: height of the opening on the side face", "status": "photo"},
+   "y_centre": {"v": 4.6, "sd": 0.7, "src": "P10: 4.63 mm below the base's top edge on the face (the deck at the sides, 9.4 mm, minus 0.2), measured as a difference of heights on the face", "status": "photo"}
+  }
+ },
+ "rear": {
+  "view": {"elevation_deg": 47.4, "px_per_mm": 7.73, "seam_map_rms_mm": 0.41, "note": "columns map to x through the four knuckle seams at their underside positions"},
+  "exhaust_slots": {
+   "count": 10,
+   "shape": "stadium on the rear face of the base, open towards the lower edge",
+   "pitch": {"v": 25.75, "sd": 0.1, "src": "P13: centres of all slots along the rear face (rms 0.15 mm about the line)", "status": "photo"},
+   "x_centre": {"v": 0.14, "sd": 0.4, "src": "P13: mean of the slot centres", "status": "photo"},
+   "width": {"v": 19.17, "sd": 0.4, "src": "P13: slot ends at half depth (sd 0.20 mm between slots)", "status": "photo"},
+   "y_bottom": {"v": 1.28, "sd": 0.4, "src": "P13: from the base's bottom edge below each slot, at the vertical scale of the rear corners", "status": "photo"},
+   "y_top": {"v": 3.79, "sd": 0.4, "src": "P13: as y_bottom", "status": "photo"}
+  },
+  "lid_setback": {
+   "depth": {"v": 3.91, "sd": 0.3, "src": "P01: the lid's rear edge in the plane of the fitted rectangle, between the hinges against both ends (rms 0.12 mm about the two levels). P13, from the highlight on the edge seen from behind and above, gives 4.68.", "status": "photo"},
+   "x_90": {"v": 118.04, "sd": 1.0, "src": "|x| where 90 % of the set-back remains, S-curve towards the ends: P13 118.3 and 117.7, P01 118.2 and 117.9 (right, left)", "status": "photo"},
+   "x_10": {"v": 134.47, "sd": 1.0, "src": "|x| where 10 % remains: P13 134.3 and 136.1, P01 133.0 and 134.5", "status": "photo"},
+   "z_ends": {"v": 0.77, "sd": 0.35, "src": "P01: the lid's rear edge at both ends against the base's rear edge between the hinges, each mapped at its own height (the lid's silhouette 1.2 mm below its top, the base's 0.5 mm below its top, 5.2 mm lower). The lid centred on the base would give 0.36.", "status": "photo"},
+   "note": "Between the hinges, the lid's rear edge lies forwards of its ends. Through the gap, the base's top shows from above and from behind."
+  },
+  "knuckles": {
+   "part_of": "lid",
+   "seam": {"v": 0.81, "sd": 0.2, "src": "P13: width of the dark seams at half depth", "status": "photo"},
+   "width_rear": {"v": 12.41, "sd": 0.5, "src": "P13: between the seam centres on the rear face (the underside gives 13.23)", "status": "photo"},
+   "note": "Hinge arms of the lid. With the lid closed they fill notches through the base's rear, flush with the base's rear face and underside (P13 and the base-up views). At 90 deg they leave the lid's lower edge as tabs lying in notches of the deck (P17), and at 180 deg their rounded ends stand in the notches (P19)."
   }
  },
  "camera": {
@@ -255,8 +288,9 @@
  "answers": {"gap": "at the front middle 3 sheets start to rub and 5 go in hard. Towards the sides no sheet passes.", "lay_flat": "the rear of the base lifts when the lid opens to 180 deg", "screws": "all flush or sunk", "front_strip": "the white strip on the lid's front edge is factory film and comes off", "label": "S5506WA, silver"},
  "maker": {"width": 353.6, "depth": 246.9, "thickness_front": 13.9, "thickness_rear": 15.9, "mass_kg": 1.5, "hinge": "180 deg lay-flat"},
  "open_points": [
-  "Port heights above the underside: assumed centred in the side's flat band (y_centre).",
-  "Base rear: the hinge end of the lid forms part of the rear outline in the base-up views, and the base rear corner radius is uncertain (sd 1 mm).",
+  "Port heights above the underside: from the side views, below the base's top edge (sd 0.7 mm). The kit's ticks round the ports read them.",
+  "Base rear: the lid's hinge knuckles fill notches through the base's rear, and the base rear corner radius is uncertain (sd 1 mm).",
+  "Lid rear: set back by about 3.9 mm between the hinges (sd 0.3 mm), from the top view of the lid and one view from behind. The kit's corner pieces show the lid's rear end.",
   "Lid edge profile and the groove between lid and base: from one low side view (S52). The profile templates and clip samples of the kit settle them.",
   "Hinge axis (sd 1.5-2 mm) and the base lift at 180 deg: the rear corner pieces of the kit test the sweep.",
   "Height of the rubber feet below the underside: assumed (feet.height). The kit's step gauge reads it.",

@@ -769,12 +769,27 @@ def run_side_view(I, rec, W, D, f_scale):
     rect = {s: segment_points(P, a, b, pol) for s, (a, b, pol) in rec['sides'].items()}
     o = fit_box_view(K, rect, W, D, insets=rec['insets'])
     out = {'elevation_deg': o['elevation_deg'], 'rms': {s: o['rms_' + s] for s in rect}, 'openings': {}}
+    Ps = ndimage.gaussian_filter(P, 1.0)
     for name, (x0, y0, x1, y1) in rec['openings'].items():
         F = face_points(K, o['R'], o['t'], np.array([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], float),
                         rec['face'], W, D)
         z = F[:, 0] + D / 2
+        # depth of the opening's centre below the base's top edge (the light face under the dark groove of the
+        # lid's display edge), as a difference of heights on the face: the fitted pose gives differences on
+        # the face well, and absolute heights poorly
+        # (the box's centre stands for the opening's centre: inside an opening, the lit floor gives edges of its
+        # own)
+        xc = 0.5 * (x0 + x1)
+        cs = np.arange(int(x0 + 0.3 * (x1 - x0)), int(x1 - 0.3 * (x1 - x0)) + 1)
+        r0 = int(y0) - 45
+        g = np.gradient(Ps[r0:int(y0) - 3, cs].mean(1))
+        k_top = int(np.argmax(g))                                     # dark groove -> light face
+        Fy = face_points(K, o['R'], o['t'], np.array([[xc, r0 + k_top], [xc, 0.5 * (y0 + y1)]], float),
+                         rec['face'], W, D)[:, 1]
         out['openings'][name] = {'z': (float(z.min()), float(z.max())),
-                                 'h': float(F[:, 1].max() - F[:, 1].min())}
+                                 'h': float(F[:, 1].max() - F[:, 1].min()),
+                                 'top_edge_row': r0 + k_top,
+                                 'below_top_edge': float(Fy[0] - Fy[1])}
     return out
 
 
@@ -786,6 +801,184 @@ def run_focal_test(I, rec):
     M = np.array([[0, 0, 0], [CARD_W, 0, 0], [CARD_W, CARD_H, 0], [0, CARD_H, 0]], float)
     _, t2, K2, rms = refine_pose(K, c['R'], c['t'], M, c['corners'], fix_f=False)
     return {'f_ratio': float(K2[0, 0] / K[0, 0]), 'rms': rms, 'distance_mm': float(np.linalg.norm(t2))}
+
+
+def s_curve_points(x, t, inner, outer):
+    """S-curve of a set-back fraction t (1 between the hinges, 0 at the ends) on each side: a cosine step
+    from |x| = a (full) to b (none), fitted robustly to the points with inner - 10 < |x| < outer + 10.
+    Returns {'right': (x_90, x_10), 'left': (x_90, x_10)}: |x| where 90 % and 10 % of the set-back remain."""
+    out = {}
+    for side, sgn in (('right', 1), ('left', -1)):
+        m = (sgn * x > inner - 10) & (sgn * x < outer + 10)
+        xs, ts = sgn * x[m], t[m]
+
+        def res(p):
+            u = np.clip((p[1] - xs) / max(p[1] - p[0], 1e-3), 0.0, 1.0)
+            return 0.5 - 0.5 * np.cos(math.pi * u) - ts
+        a, b = optimize.least_squares(res, [inner + 5.0, outer - 5.0], loss='soft_l1', f_scale=0.1).x
+        out[side] = (float(a + 0.205 * (b - a)), float(a + 0.795 * (b - a)))
+    return out
+
+
+def run_lid_rear(I, rec, fit, frame, ends, middle, h_base):
+    """The lid's rear edge in a top view of the lid: on profiles across the rear side, the strongest
+    brightening inwards, mapped to the plane of the fitted rectangle. Between the hinges, the edge lies
+    forwards of its ends: one level for |x| in ends, one for |x| < middle, with a common slope. Behind the
+    set-back, the base's rear edge is the last brightening further out, mapped h_base mm below that plane.
+    Returns the set-back, its S-curves, and the z of the lid's ends and of the base's rear edge."""
+    from scipy import signal
+    P = ndimage.gaussian_filter(plane(I, 'gray'), 1.0)
+    M = PlaneMap(fit, frame)
+    a, b = (np.asarray(p, float) for p in rec['sides']['rear'])
+    L = np.hypot(*(b - a))
+    u = (b - a) / L
+    n = np.array([-u[1], u[0]])
+    centre = np.mean([np.mean(v, 0) for v in rec['sides'].values()], 0)
+    if (centre - a) @ n < 0:
+        n = -n
+    s = np.arange(-40.0, 40.0, 0.25)
+
+    def peak(g, k):
+        k = int(np.clip(k, 1, len(g) - 2))
+        d = g[k - 1] - 2 * g[k] + g[k + 1]
+        return s[k] + (0.125 * (g[k - 1] - g[k + 1]) / d if d else 0.0)
+    E, B = [], []
+    for t in np.arange(-60.0, L + 60.0, 2.0):
+        p0 = a + t * u
+        g = np.gradient(ndimage.gaussian_filter1d(sample(P, p0[0] + s * n[0], p0[1] + s * n[1]), 4))
+        pk, _ = signal.find_peaks(g, prominence=0.002)
+        if len(pk):
+            k = pk[np.argmax(g[pk])]
+            E.append(p0 + peak(g, k) * n)
+            out = [j for j in pk if s[j] < s[k] - 6.0]
+            if out:
+                B.append(p0 + peak(g, out[-1]) * n)
+    X = M.mm(np.array(E))
+    XB = M.mm(np.array(B), h_base)
+    zb = float(np.median(XB[np.abs(XB[:, 0]) < middle, 1]))
+    x, z = X[:, 0], X[:, 1]
+    e = (np.abs(x) > ends[0]) & (np.abs(x) < ends[1])
+    m = np.abs(x) < middle
+    A = np.c_[e, m, x][e | m].astype(float)
+    sol, *_ = np.linalg.lstsq(A, z[e | m], rcond=None)
+    depth = sol[1] - sol[0]
+    t = (z - sol[0] - sol[2] * x) / depth
+    return {'setback': float(depth), 'z_ends': float(sol[0]), 'slope': float(sol[2]), 'z_base_rear': zb,
+            'rms_mm': float(np.std(z[e | m] - A @ sol)), 'n': int(len(E)),
+            'transition': s_curve_points(x, t, middle, ends[0])}
+
+
+def run_rear_view(I, rec, x_in, x_out):
+    """Rear face seen from behind and above (P13, the image's left is the laptop's right). The four seams
+    round the hinge knuckles, at x = +-x_in and +-x_out on the underside, give a projective map from image
+    columns to x along the rear face. The base's rear face at both corners, rec['y_face'] (bottom, top)
+    high, gives the vertical scale, and with the horizontal scale, the elevation of the view and the scale
+    of a shift along z. Returns the exhaust slots on the rear face and the set-back of the lid's rear edge."""
+    y_face = rec['y_face']
+    P = ndimage.gaussian_filter(plane(I, 'gray'), rec.get('sigma', 1.2))
+    Gy = ndimage.sobel(P, 0)
+
+    def subpix(v, k):
+        y0, y1, y2 = v[k - 1], v[k], v[k + 1]
+        den = y0 - 2 * y1 + y2
+        return k + (0.5 * (y0 - y2) / den if abs(den) > 1e-9 else 0.0)
+
+    r0, r1 = rec['seam_rows']
+    band = P[r0:r1].mean(0)
+    cols = []
+    for c in rec['seams']:
+        c = int(round(c))
+        cols.append(c - 8 + subpix(band[c - 8:c + 9], int(np.argmin(band[c - 8:c + 9]))))
+    cols = np.array(cols)
+    xs = np.array([x_out, x_in, -x_in, -x_out])
+    f = lambda p, c: (p[0] * c + p[1]) / (p[2] * c + 1.0)
+    p, _ = optimize.leastsq(lambda p: f(p, cols) - xs, [-0.13, 300.0, 0.0])
+    X = lambda c: f(p, np.asarray(c, float))
+    s_h = lambda c: 1.0 / abs(X(c + 0.5) - X(c - 0.5))          # px per mm along x
+    seam_rms = float(np.sqrt(np.mean((X(cols) - xs) ** 2)))
+    seam_w = []                                                  # width of each seam at half depth, px
+    for c in cols:
+        w = band[int(c) - 20:int(c) + 21]
+        seam_w.append(float(np.sum(w < 0.5 * (w.min() + np.median(w)))))
+
+    # vertical scale: the base's rear face at both corners, top edge (dark groove above) and bottom edge
+    rows = {}
+    for key, (a, b), sign in (('top', rec['face_top_rows'], 1), ('bottom', rec['face_bottom_rows'], -1)):
+        pts = []
+        for c0, c1 in rec['corner_cols']:
+            for c in range(c0, c1, 2):
+                g = sign * Gy[a:b, c]
+                pts.append((c, a + subpix(g, int(np.clip(np.argmax(g), 1, len(g) - 2)))))
+        pts = np.array(pts)
+        rows[key] = np.polyfit(pts[:, 0], pts[:, 1], 1)
+    row_at = lambda key, c: np.polyval(rows[key], c)
+    c_mid = 0.5 * (cols[1] + cols[2])
+    s_v = (row_at('bottom', c_mid) - row_at('top', c_mid)) / (y_face[1] - y_face[0])
+    elev = math.acos(min(1.0, s_v / s_h(c_mid)))
+    s_z = s_h(c_mid) * math.sin(elev)
+
+    # exhaust slots: dark runs along the slot line, ends at half depth, runs closer than gap_px merged
+    (a0, b0), (a1, b1) = rec['slot_line']
+    cc = np.arange(a0, a1)
+    rr = b0 + (b1 - b0) * (cc - a0) / (a1 - a0)
+    prof = np.mean([sample(P, cc, rr + d) for d in range(-3, 4)], 0)
+    face, dark = np.percentile(prof, 90), np.percentile(prof, 1)
+    thr = 0.5 * (face + dark)
+    below = prof < thr
+    runs, k = [], 0
+    while k < len(cc):
+        if below[k]:
+            s = k
+            while k < len(cc) and below[k]:
+                k += 1
+            if runs and s - runs[-1][1] < rec['gap_px']:
+                runs[-1][1] = k - 1
+            else:
+                runs.append([s, k - 1])
+        k += 1
+    slots = []
+    for s, e in runs:
+        if e - s < rec['slot_min_px']:
+            continue
+        ul = cc[s] - 1 + (prof[s - 1] - thr) / (prof[s - 1] - prof[s])
+        ur = cc[e] + (prof[e] - thr) / (prof[e] - prof[e + 1])
+        # over the slot's middle half: its top edge, its bottom edge, and the base's bottom edge below the
+        # lip. Heights count from the local bottom edge, which the residual lens distortion bends.
+        tops, bots, base = [], [], []
+        for c in range(int(ul + 0.25 * (ur - ul)), int(ur - 0.25 * (ur - ul)), 2):
+            r = int(round(b0 + (b1 - b0) * (c - a0) / (a1 - a0)))
+            g = Gy[r - 12:r + 25, c]
+            kt = int(np.clip(np.argmax(-g[:12]), 1, 11))
+            kb = 12 + int(np.clip(np.argmax(g[12:20]), 1, 7))
+            ke = kb + 2 + int(np.clip(np.argmax(-g[kb + 2:kb + 12]), 1, 8))
+            tops.append(r - 12 + subpix(-g, kt))
+            bots.append(r - 12 + subpix(g, kb))
+            base.append(r - 12 + subpix(-g, ke))
+        e0 = np.median(base)
+        slots.append({'x0': float(X(ur)), 'x1': float(X(ul)),
+                      'y_top': float(y_face[0] + (e0 - np.median(tops)) / s_v),
+                      'y_bottom': float(y_face[0] + (e0 - np.median(bots)) / s_v)})
+
+    # lid's rear edge: row of the highlight on its top edge, full depth at |x| >= full_x, set back at
+    # |x| <= set_back_x. One line per state with a common slope (image rotation), the offset is the set-back.
+    a, b = rec['highlight_rows']
+    ce = np.arange(int(min(cols)) - 110, int(max(cols)) + 110, 4)
+    he = np.array([a + subpix(P[a:b, c - 1:c + 2].mean(1), int(np.clip(np.argmax(P[a:b, c - 1:c + 2].mean(1)), 1, b - a - 2)))
+                   for c in ce])
+    xe = X(ce)
+    full = np.abs(xe) >= rec['full_x']
+    full &= np.abs(xe) <= rec['full_x_max']
+    setb = np.abs(xe) <= rec['set_back_x']
+    A = np.c_[full.astype(float), setb.astype(float), xe][full | setb]
+    sol, *_ = np.linalg.lstsq(A, he[full | setb], rcond=None)
+    d_row = sol[0] - sol[1]
+    t = (sol[0] + sol[2] * xe - he) / d_row             # 1 set back, 0 full depth
+    trans = s_curve_points(xe, t, rec['set_back_x'], rec['full_x'])
+    return {'seam_cols': cols.tolist(), 'seam_rms_mm': seam_rms, 'seam_px': seam_w,
+            'px_per_mm': float(s_h(c_mid)), 'px_per_mm_y': float(s_v), 'elevation_deg': math.degrees(elev),
+            'slots': slots, 'setback': float(d_row / s_z), 'setback_rows': float(d_row),
+            'setback_rms_px': float(np.sqrt(np.mean((A @ sol - he[full | setb]) ** 2))),
+            'transition': trans}
 
 
 def run_base_features(I, rec, fit, frame):
@@ -952,24 +1145,88 @@ def build_measurements(pts, R):
 
     # side openings
     zoff = dec['ports']['z_offset']['v']
-    m['openings'] = {'y_centre': dict(dec['ports']['y_centre'])}
+    th = dec['thickness']
+    deck_r = th['closed_rear']['v'] - th['lid']['v']
+    deck_f = th['closed_front']['v'] - th['lid']['v']
+    Db = m['outline']['base']['depth']['v']
+    m['openings'] = {}
     for shot, o in R['sides'].items():
         face = pts['side_views'][shot]['face']
         for name, ext in o['openings'].items():
             z0, z1 = ext['z'][0] + zoff, ext['z'][1] + zoff
+            top = deck_r + (deck_f - deck_r) * 0.5 * (z0 + z1) / Db - pts['side_edge_drop']
             m['openings'][name] = {'face': face,
                                    'z_rear': _v(z0, 0.8, shot + ': oblique side view, focal length x%.2f' % pts['camera']['f_scale_oblique']),
                                    'z_front': _v(z1, 0.8, shot + ': as z_rear'),
-                                   'height': _v(ext['h'], 0.5, shot + ': height of the opening on the side face')}
+                                   'height': _v(ext['h'], 0.5, shot + ': height of the opening on the side face'),
+                                   'y_centre': _v(top - ext['below_top_edge'], 0.7,
+                                                  shot + ": %.2f mm below the base's top edge on the face (the deck "
+                                                  'at the sides, %.1f mm, minus %.1f), measured as a difference of '
+                                                  'heights on the face' % (ext['below_top_edge'], top + pts['side_edge_drop'],
+                                                                           pts['side_edge_drop']))}
+
+    # rear face: exhaust slots, the lid's set-back between the hinges, the knuckles
+    o, rv = R['rear'], pts['rear_view']
+    S = o['slots']
+    c = np.array([(s['x0'] + s['x1']) / 2 for s in S])
+    w = np.array([s['x1'] - s['x0'] for s in S])
+    pf = np.polyfit(np.arange(len(c)), c, 1)
+    lr, lrr = R['lid_rear'], pts['lid_rear']
+    tr = np.array(list(o['transition'].values()) + list(lr['transition'].values()))
+    kn = R['base']['features']['knuckles']
+    src = rv['shot'] + ': '
+    m['rear'] = {
+        'view': {'elevation_deg': round(o['elevation_deg'], 1), 'px_per_mm': round(o['px_per_mm'], 2),
+                 'seam_map_rms_mm': round(o['seam_rms_mm'], 2),
+                 'note': 'columns map to x through the four knuckle seams at their underside positions'},
+        'exhaust_slots': {
+            'count': len(S), 'shape': 'stadium on the rear face of the base, open towards the lower edge',
+            'pitch': _v(abs(pf[0]), 0.1, src + 'centres of all slots along the rear face (rms %.2f mm about the '
+                                               'line)' % np.std(c - np.polyval(pf, np.arange(len(c))))),
+            'x_centre': _v(c.mean(), 0.4, src + 'mean of the slot centres'),
+            'width': _v(w.mean(), 0.4, src + 'slot ends at half depth (sd %.2f mm between slots)' % w.std()),
+            'y_bottom': _v(np.mean([s['y_bottom'] for s in S]), 0.4,
+                           src + "from the base's bottom edge below each slot, at the vertical scale of the rear "
+                                 'corners'),
+            'y_top': _v(np.mean([s['y_top'] for s in S]), 0.4, src + 'as y_bottom')},
+        'lid_setback': {
+            'depth': _v(lr['setback'], 0.3, lrr['shot'] + ": the lid's rear edge in the plane of the fitted "
+                        'rectangle, between the hinges against both ends (rms %.2f mm about the two levels). '
+                        '%s, from the highlight on the edge seen from behind and above, gives %.2f.'
+                        % (lr['rms_mm'], rv['shot'], o['setback'])),
+            'x_90': _v(tr[:, 0].mean(), 1.0, '|x| where 90 %% of the set-back remains, S-curve towards the ends: '
+                       '%s %.1f and %.1f, %s %.1f and %.1f (right, left)'
+                       % (rv['shot'], tr[0, 0], tr[1, 0], lrr['shot'], tr[2, 0], tr[3, 0])),
+            'x_10': _v(tr[:, 1].mean(), 1.0, '|x| where 10 %% remains: %s %.1f and %.1f, %s %.1f and %.1f'
+                       % (rv['shot'], tr[0, 1], tr[1, 1], lrr['shot'], tr[2, 1], tr[3, 1])),
+            'z_ends': _v(lr['z_ends'] - lr['z_base_rear'], 0.35,
+                         lrr['shot'] + ": the lid's rear edge at both ends against the base's rear edge between the "
+                         'hinges, each mapped at its own height (%s). The lid centred on the base would give %.2f.'
+                         % (lrr['h_base_note'], (m['outline']['base']['depth']['v'] - m['outline']['lid']['depth']['v']) / 2)),
+            'note': "Between the hinges, the lid's rear edge lies forwards of its ends. Through the gap, the "
+                    "base's top shows from above and from behind."},
+        'knuckles': {
+            'part_of': 'lid',
+            'seam': _v(np.mean(o['seam_px']) / o['px_per_mm'], 0.2, src + 'width of the dark seams at half depth'),
+            'width_rear': _v(np.mean([o['seam_cols'][1] - o['seam_cols'][0], o['seam_cols'][3] - o['seam_cols'][2]])
+                             / o['px_per_mm'], 0.5, src + 'between the seam centres on the rear face (the '
+                             'underside gives %.2f)' % (kn['x_out'] - kn['x_in'])),
+            'note': "Hinge arms of the lid. With the lid closed they fill notches through the base's rear, flush "
+                    "with the base's rear face and underside (P13 and the base-up views). At 90 deg they leave "
+                    "the lid's lower edge as tabs lying in notches of the deck (P17), and at 180 deg their "
+                    'rounded ends stand in the notches (P19).'}}
 
     m['camera'] = {'f_main_px': _v(F_MAIN, 0.0, 'EXIF: 24 mm equivalent, 4032 x 3024 frame'),
                    'f_scale_oblique': _v(pts['camera']['f_scale_oblique'], 0.02, pts['camera']['f_scale_note'])}
     m['answers'] = dict(pts['answers'])
     m['maker'] = dict(pts['maker'])
     m['open_points'] = [
-        "Port heights above the underside: assumed centred in the side's flat band (y_centre).",
-        "Base rear: the hinge end of the lid forms part of the rear outline in the base-up views, and the "
-        'base rear corner radius is uncertain (sd 1 mm).',
+        "Port heights above the underside: from the side views, below the base's top edge (sd 0.7 mm). The "
+        "kit's ticks round the ports read them.",
+        "Base rear: the lid's hinge knuckles fill notches through the base's rear, and the base rear corner "
+        'radius is uncertain (sd 1 mm).',
+        "Lid rear: set back by about %.1f mm between the hinges (sd 0.3 mm), from the top view of the lid and "
+        "one view from behind. The kit's corner pieces show the lid's rear end." % m['rear']['lid_setback']['depth']['v'],
         'Lid edge profile and the groove between lid and base: from one low side view (S52). The profile '
         'templates and clip samples of the kit settle them.',
         'Hinge axis (sd 1.5-2 mm) and the base lift at 180 deg: the rear corner pieces of the kit test the sweep.',
@@ -990,7 +1247,7 @@ def main(argv=None):
     def photo(shot):
         return load(os.path.join(args.photos, shot + '.jpg'))
 
-    R = {'top': {}, 'corners': {}, 'sides': {}, 'focal': {}}
+    R = {'top': {}, 'corners': {}, 'sides': {}, 'focal': {}, 'rear': None, 'lid_rear': None}
     for shot, rec in pts['top_views'].items():
         o = R['top'][shot] = run_top_view(photo(shot), rec)
         print('%s %-4s W %7.2f +- %.2f  D %7.2f +- %.2f  tilt %.2f deg  card %.2f px  sides %s%s' % (
@@ -1001,6 +1258,11 @@ def main(argv=None):
         o = R['corners'][shot] = run_corner(photo(shot), rec)
         print('%s %-16s r %.2f +- %.2f mm  rms %.3f mm  card %.2f px' % (shot, rec['label'], o['r'], o['sd_fit'],
                                                                         o['rms_mm'], o['card_rms']))
+    lr = pts['lid_rear']
+    o = R['lid_rear'] = run_lid_rear(photo(lr['shot']), pts['top_views'][lr['shot']], R['top'][lr['shot']],
+                                     pts['top_views'][lr['shot']]['frame'], lr['ends'], lr['middle'], lr['h_base'])
+    print("%s lid's rear edge: set back %.2f mm between the hinges (rms %.2f mm, %d points), ends %.2f mm in "
+          "front of the base's rear edge" % (lr['shot'], o['setback'], o['rms_mm'], o['n'], o['z_ends'] - o['z_base_rear']))
     lid = [s for s, rec in pts['top_views'].items() if rec['part'] == 'lid' and rec.get('use', True)]
     Wl, Dl = np.mean([R['top'][s]['W'] for s in lid]), np.mean([R['top'][s]['D'] for s in lid])
     for shot, rec in pts['side_views'].items():
@@ -1014,6 +1276,11 @@ def main(argv=None):
     R['base'] = run_base_features(photo(bf['shot']), bf, R['top'][bf['shot']], pts['top_views'][bf['shot']]['frame'])
     for name, s in R['base']['screws'].items():
         print('%s screw %-11s x +-%.2f z %.2f (left - right %.2f)' % (bf['shot'], name, s['x'], s['z'], s['skew_z']))
+    rv = pts['rear_view']
+    kn = R['base']['features']['knuckles']
+    o = R['rear'] = run_rear_view(photo(rv['shot']), rv, kn['x_in'], kn['x_out'])
+    print('%s rear: elevation %.1f deg, seams rms %.2f mm, %d exhaust slots, lid set back %.2f mm between the '
+          'hinges' % (rv['shot'], o['elevation_deg'], o['seam_rms_mm'], len(o['slots']), o['setback']))
     m = build_measurements(pts, R)
     with open(args.out, 'w') as f:
         f.write(dumps(m) + '\n')

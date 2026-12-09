@@ -1,0 +1,315 @@
+{
+ "_about": {
+  "what": "Approximate pixel positions picked on the user's photos of the ASUS Vivobook S 15 OLED (S5506WA). read_photos.py refines every edge, card and screw to sub-pixel accuracy and writes measurements.json.",
+  "photos": "Shot names of MEASURING.md (P01.jpg ...). The photos stay with their owner and never enter the repository.",
+  "pixels": "x right, y down, on the full 4032 x 2268 (or 2268 x 4032) frame.",
+  "segments": "A segment [a, b] runs along an edge. Its profiles cross it along the left normal of a -> b in image coordinates. A polarity of +1 keeps edges brighter along that normal, -1 darker, 0 either.",
+  "cards": "Card corners in clockwise image order, long side first.",
+  "turned": "A top view with 'turned' true shows the laptop turned by 90 deg: its image rows run along the depth."
+ },
+ "camera": {"f_scale_oblique": 1.04, "f_scale_note": "Close, oblique views fit best with the focal length 4 % longer than the EXIF value (focus breathing): rectangle fits of P09 and P10 improve up to x1.04-1.06, and the card of S53 alone gives x1.079 at 311 mm. The top views move by less than 0.05 mm over that range."},
+ "top_views": {
+  "P01": {
+   "part": "lid",
+   "h_sil": 1.2,
+   "frame": {"x": 1, "z": 1},
+   "card": [[1961, 979], [2305, 979], [2305, 1196], [1961, 1196]],
+   "sides": {
+    "rear": [[1290, 506], [2540, 517]],
+    "right": [[2617, 600], [2617, 1440]],
+    "front": [[2540, 1498], [1300, 1498]],
+    "left": [[1192, 1440], [1192, 600]]
+   }
+  },
+  "P02": {
+   "part": "lid",
+   "turned": true,
+   "h_sil": 1.2,
+   "frame": {"x": 1, "z": 1},
+   "card": [[1353, 1638], [1353, 1991], [1134, 1991], [1134, 1638]],
+   "sides": {
+    "rear": [[720, 1311], [1600, 1320]],
+    "right": [[1666, 1370], [1649, 2700]],
+    "front": [[1600, 2760], [720, 2760]],
+    "left": [[655, 2700], [660, 1370]]
+   }
+  },
+  "P03": {
+   "part": "base",
+   "h_sil": 1.2,
+   "frame": {"x": -1, "z": 1},
+   "card": [[1898, 1053], [2250, 1053], [2250, 1273], [1898, 1273]],
+   "sides": {
+    "rear": [[1360, 554], [2480, 534]],
+    "right": [[2638, 620], [2654, 1480]],
+    "front": [[2580, 1535], [1280, 1569]],
+    "left": [[1203, 1500], [1187, 620]]
+   }
+  },
+  "P04": {
+   "part": "base",
+   "h_sil": 1.2,
+   "frame": {"x": 1, "z": -1},
+   "use": false,
+   "use_note": "Width and depth both come out 0.9 % below P03 and the lid views, a scale error of the card's edges in this photo. The ratios of its screw distances to those of P03 confirm the scale factor.",
+   "card": [[1368, 869], [1794, 869], [1794, 1139], [1368, 1139]],
+   "sides": {
+    "rear": [[1000, 551], [2580, 555]],
+    "right": [[2672, 640], [2671, 1700]],
+    "front": [[2470, 1779], [1090, 1779]],
+    "left": [[903, 1700], [904, 640]]
+   }
+  }
+ },
+ "corners": {
+  "P05": {
+   "part": "lid",
+   "corner": "front",
+   "label": "lid front-left",
+   "card": [[2157, 414], [2140, 1336], [1561, 1331], [1571, 407]],
+   "c": [1502, 1500],
+   "u1": [0, -1],
+   "u2": [1, 0],
+   "r_px": 57,
+   "L": 200,
+   "sd": 0.5
+  },
+  "P06": {
+   "part": "lid",
+   "corner": "rear",
+   "label": "lid rear-left",
+   "card": [[2508, 313], [2517, 1433], [1817, 1442], [1808, 313]],
+   "c": [1718, 198],
+   "u1": [0, 1],
+   "u2": [1, 0],
+   "r_px": 70,
+   "L": 220,
+   "sd": 0.5
+  },
+  "P07": {
+   "part": "base",
+   "corner": "front",
+   "label": "base front-left",
+   "card": [[1936, 1134], [1936, 2592], [1012, 2592], [1012, 1134]],
+   "card_half": 16,
+   "c": [516, 637],
+   "u1": [0, 1],
+   "u2": [1, 0],
+   "r_px": 85,
+   "L": 300,
+   "pick": "first",
+   "sd": 0.5
+  },
+  "P08": {
+   "part": "base",
+   "corner": "rear",
+   "label": "base rear-left",
+   "card": [[1620, 474], [1632, 1985], [676, 1993], [668, 474]],
+   "card_half": 16,
+   "c": [350, 2562],
+   "u1": [0, -1],
+   "u2": [1, 0],
+   "r_px": 70,
+   "L": 300,
+   "pick": "first",
+   "sd": 1.0,
+   "note": "The hinge knuckle and the lid's rear edge lie within a few millimetres of this corner, so the fit sees more than one edge."
+  }
+ },
+ "side_views": {
+  "P09": {
+   "face": "left",
+   "sides": {
+    "left": [[760, 1640], [2520, 1629], 1],
+    "right": [[1230, 683], [2150, 686], -1],
+    "front": [[2282, 712], [2420, 1110], 0],
+    "rear": [[1150, 760], [815, 1360], 0]
+   },
+   "insets": {"left": 2.0, "right": 1.32, "front": 2.0, "rear": 3.0},
+   "openings": {
+    "hdmi": [852, 1693, 972, 1722],
+    "usb_c_1": [1045, 1690, 1120, 1707.5],
+    "usb_c_2": [1170, 1690, 1240, 1707.5],
+    "microsd": [1325, 1695, 1425, 1707.5],
+    "audio": [1486, 1681, 1525, 1719]
+   }
+  },
+  "P10": {
+   "face": "right",
+   "sides": {
+    "right": [[900, 1897], [2550, 1829.5], 1],
+    "left": [[1420, 852], [2330, 819.5], -1],
+    "front": [[1167, 1150], [803, 1870], 0],
+    "rear": [[2460, 905], [2830, 1760], 0]
+   },
+   "insets": {"right": 2.0, "left": 1.32, "front": 1.32, "rear": 3.0},
+   "openings": {
+    "usb_a_2": [2603, 1884, 2716, 1918],
+    "usb_a_1": [2427, 1886, 2540, 1920],
+    "led_power": [2377, 1904, 2387, 1914],
+    "led_battery": [2313, 1905, 2323, 1915]
+   }
+  }
+ },
+ "focal_test": {
+  "S53": {
+   "card": [[1818, 950], [2660, 866], [2748, 1112], [1758, 1212]],
+   "polarity": [-1, -1, 1, -1],
+   "half": [8, 8, 5, 8],
+   "note": "The near edge of the card shows its 0.76 mm thickness as a dark band, hence the reversed polarity and the narrow window on that edge."
+  }
+ },
+ "base_features": {
+  "shot": "P03",
+  "note": "Underside of the base, laptop upside down on its lid. Picks at 4-5x zoom, about 1 px (0.25 mm) apart from the edge. Image-left is the laptop's right side.",
+  "screws": {
+   "rear": [[1209, 599], [2610, 578]],
+   "mid": [[1220, 1089], [2620, 1059]],
+   "front": [[1231, 1541], [2626, 1510]],
+   "front_inner": [[1502, 1533], [2363, 1513]]
+  },
+  "holes": {
+   "hole_rear": [1872, 582],
+   "dot_mid": [2048, 994]
+  },
+  "paired": {
+   "foot_rear": {
+    "shape": "stadium",
+    "note": "outer edge of the recessed ring round the rubber bar",
+    "right": {
+     "x_out": [1259, 625],
+     "z_rear": [1330, 602],
+     "z_front": [1330, 650]
+    },
+    "left": {
+     "x_out": [2568, 607],
+     "z_rear": [2500, 584],
+     "z_front": [2500, 634]
+    }
+   },
+   "feet_front": {
+    "shape": "stadium",
+    "note": "outer edge of the recessed ring round each rubber foot",
+    "right": {
+     "x_in": [1428.75, 1458],
+     "x_out": [1273.75, 1458],
+     "z_rear": [1351, 1436.25],
+     "z_front": [1351, 1480]
+    },
+    "left": {
+     "x_in": [2433.75, 1432],
+     "x_out": [2585, 1432],
+     "z_rear": [2510, 1410],
+     "z_front": [2510, 1454.5]
+    }
+   },
+   "grilles": {
+    "shape": "rect",
+    "note": "extent of the perforation",
+    "right": {
+     "x_in": [1309.3, 1340],
+     "x_out": [1248.3, 1340],
+     "z_rear": [1279, 1266.7],
+     "z_front": [1279, 1416.7]
+    },
+    "left": {
+     "x_in": [2543.3, 1315],
+     "x_out": [2602.3, 1315],
+     "z_rear": [2573, 1239.3],
+     "z_front": [2573, 1388.3]
+    }
+   },
+   "knuckles": {
+    "shape": "rect",
+    "note": "hinge knuckles set into the rear edge, from the rear outline forwards",
+    "right": {
+     "x_in": [1320, 575],
+     "x_out": [1266.25, 575],
+     "z_front": [1293, 587.5]
+    },
+    "left": {
+     "x_in": [2502.5, 555],
+     "x_out": [2557.5, 555],
+     "z_front": [2530, 569.5]
+    }
+   },
+   "front_band": {
+    "shape": "band",
+    "note": "dark band along the front, from the edge of the flat underside to the front outline",
+    "right": {
+     "x_out": [1266, 1540],
+     "z_rear": [1300, 1516]
+    },
+    "left": {
+     "x_out": [2593.75, 1510],
+     "z_rear": [2570, 1487.5]
+    }
+   }
+  },
+  "central": {
+   "pad_mid": {
+    "shape": "stadium",
+    "x_right": [1901, 1040],
+    "x_left": [1950, 1040],
+    "z_rear": [1925, 1029.4],
+    "z_front": [1925, 1050.6]
+   }
+  },
+  "slot_rows": {
+   "intake_row_1": {
+    "line": [[1240, 713.5], [2590, 692.5]],
+    "right": {
+     "z_rear": [1268.75, 672],
+     "z_front": [1268.75, 755]
+    },
+    "left": {
+     "z_rear": [2558.75, 653],
+     "z_front": [2558.75, 733.75]
+    }
+   },
+   "intake_row_2": {
+    "line": [[1240, 814], [2590, 792]],
+    "right": {
+     "z_rear": [1272, 772.5],
+     "z_front": [1272, 855.5]
+    },
+    "left": {
+     "z_rear": [2561, 752],
+     "z_front": [2561, 832]
+    }
+   }
+  }
+ },
+ "decisions": {
+  "_note": "Values that combine several photos, the maker's figures and the user's answers. Each carries its evidence.",
+  "thickness": {
+   "closed_front": {"v": 13.9, "sd": 0.4, "status": "asus", "src": "maker's figure for the front, taken as without the feet. The thickness ratios measured in the low side view S52 agree."},
+   "closed_rear": {"v": 15.9, "sd": 0.4, "status": "asus", "src": "maker's figure for the rear, taken as without the feet. S52 agrees, as for the front."},
+   "lid": {"v": 5.9, "sd": 0.6, "status": "photo", "src": "S52 (6 deg above the side): metal shell 4.5 mm and black display edge 1.4 mm, scaled by the closed thickness. The views from 26 deg above (P09, P10) mix height and inset of each edge and serve only as a check."},
+   "base_rear": {"v": 10.0, "sd": 0.6, "status": "photo", "src": "closed rear 15.9 minus lid 5.9, gap 0 at the sides"},
+   "base_front": {"v": 7.6, "sd": 0.6, "status": "photo", "src": "closed front 13.9 minus lid 5.9 minus the gap of 0.4 at the front middle"},
+   "gap_front_middle": {"v": 0.4, "sd": 0.1, "status": "answer", "src": "user: at the front middle, 3 sheets start to rub and 5 go in hard (0.10 mm per sheet)"},
+   "gap_sides": {"v": 0.0, "sd": 0.05, "status": "answer", "src": "user: towards the sides no sheet passes"}
+  },
+  "profile": {
+   "r_top": {"v": 2.0, "sd": 0.7, "status": "photo", "src": "lid's top edge: offset between the start of the highlight and the silhouette in P09, P10 and S52"},
+   "r_bottom": {"v": 1.5, "sd": 0.7, "status": "photo", "src": "base's lower edge, S52 and the base corner close-ups"},
+   "display_edge_inset": {"v": 0.5, "sd": 0.5, "status": "photo", "src": "S52: the black display edge lies slightly inside the metal shell"},
+   "groove_height": {"v": 1.8, "sd": 0.6, "status": "photo", "src": "S52: dark band between the lid's metal and the base's top edge (display edge and gap)"}
+  },
+  "hinge": {
+   "axis_z": {"v": 3.0, "sd": 2.0, "status": "photo", "src": "P17-P19: circle through lid points at about 90, 135 and 180 deg, in the plane of the base's left face"},
+   "axis_y": {"v": 9.5, "sd": 1.5, "status": "photo", "src": "as axis_z"},
+   "lift_180_deg": {"v": 1.2, "sd": 0.5, "status": "photo", "src": "P19: the base's underside against the table at 180 deg, rear about 5 mm up. The user confirms that the base lifts."}
+  },
+  "feet": {
+   "height": {"v": 1.5, "sd": 0.7, "status": "assumed", "src": "height of the rubber feet below the underside. The photos show the feet from above and from 26 deg, where their height is not readable. The kit's step gauge reads it."}
+  },
+  "ports": {
+   "z_offset": {"v": 0.35, "sd": 0.5, "status": "photo", "src": "the side views measure from the lid's rear edge, half the difference of the lid's and the base's depths from the base's rear"},
+   "y_centre": {"v": 4.8, "sd": 1.5, "status": "assumed", "src": "centre of the flat band of the side (between the rounded edges). The side views fix each opening along the side and its height, and leave its height above the underside open: the kit's base frame carries ticks to measure it."}
+  }
+ },
+ "answers": {"gap": "at the front middle 3 sheets start to rub and 5 go in hard. Towards the sides no sheet passes.", "lay_flat": "the rear of the base lifts when the lid opens to 180 deg", "screws": "all flush or sunk", "front_strip": "the white strip on the lid's front edge is factory film and comes off", "label": "S5506WA, silver"},
+ "maker": {"width": 353.6, "depth": 246.9, "thickness_front": 13.9, "thickness_rear": 15.9, "mass_kg": 1.5, "hinge": "180 deg lay-flat"}
+}

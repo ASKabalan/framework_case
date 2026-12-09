@@ -1,0 +1,265 @@
+{
+ "_about": {
+  "frame": "x across (+ right, seen from above with the front towards the viewer), y up from the base's underside, z forwards from the base's rear outline. Millimetres and degrees.",
+  "value": "{v, sd, src, status}: value, standard deviation, evidence, and status: photo (measured on the photos), asus (maker's figure), answer (the user's answer), assumed (open until the measuring kit reads it), fitted (set from the kit, later).",
+  "made_by": "python3 VivobookS15/read_photos.py --photos DIR"
+ },
+ "views": {
+  "P01": {
+   "W": 354.68,
+   "D": 244.55,
+   "sd_W": 0.11,
+   "sd_D": 0.08,
+   "tilt_deg": 2.09,
+   "card_rms_px": 0.13,
+   "side_rms_px": {"rear": 0.62, "right": 0.2, "front": 0.33, "left": 0.32},
+   "used": true
+  },
+  "P02": {
+   "W": 354.14,
+   "D": 244.56,
+   "sd_W": 0.11,
+   "sd_D": 0.08,
+   "tilt_deg": 1.08,
+   "card_rms_px": 0.21,
+   "side_rms_px": {"rear": 0.51, "right": 0.31, "front": 0.13, "left": 0.47},
+   "used": true
+  },
+  "P03": {
+   "W": 354.65,
+   "D": 245.27,
+   "sd_W": 0.21,
+   "sd_D": 0.15,
+   "tilt_deg": 0.75,
+   "card_rms_px": 0.23,
+   "side_rms_px": {"rear": 1.53, "right": 0.77, "front": 0.46, "left": 0.6},
+   "used": true
+  },
+  "P04": {
+   "W": 351.48,
+   "D": 242.96,
+   "sd_W": 0.16,
+   "sd_D": 0.11,
+   "tilt_deg": 1.11,
+   "card_rms_px": 0.32,
+   "side_rms_px": {"rear": 0.15, "right": 0.41, "front": 0.38, "left": 0.36},
+   "used": false
+  },
+  "P05": {"r": 5.49, "sd_fit": 0.11, "rms_mm": 0.177, "card_rms_px": 0.55, "px_per_mm": 10.7},
+  "P06": {"r": 6.1, "sd_fit": 0.09, "rms_mm": 0.126, "card_rms_px": 1.42, "px_per_mm": 13.4},
+  "P07": {"r": 4.07, "sd_fit": 0.16, "rms_mm": 0.202, "card_rms_px": 0.86, "px_per_mm": 17.0},
+  "P08": {"r": 2.52, "sd_fit": 0.09, "rms_mm": 0.197, "card_rms_px": 0.91, "px_per_mm": 18.3},
+  "P09": {
+   "elevation_deg": 25.6,
+   "side_rms_px": {"left": 0.6, "right": 1.32, "front": 0.75, "rear": 1.1}
+  },
+  "P10": {
+   "elevation_deg": 26.0,
+   "side_rms_px": {"right": 0.69, "left": 1.09, "front": 2.06, "rear": 0.93}
+  },
+  "S53": {"f_ratio": 1.0787, "card_rms_px": 0.6, "distance_mm": 311}
+ },
+ "outline": {
+  "lid": {
+   "width": {"v": 354.41, "sd": 0.5, "src": "P01, P02: outline in the card plane, silhouette 1.2 mm below the surface", "status": "photo"},
+   "depth": {"v": 244.55, "sd": 0.5, "src": "P01, P02: outline in the card plane, silhouette 1.2 mm below the surface", "status": "photo"},
+   "r_plan_front": {"v": 5.49, "sd": 0.5, "src": "P05: rounded corner in the plane of the card beside it (lid front-left)", "status": "photo"},
+   "r_plan_rear": {"v": 6.1, "sd": 0.5, "src": "P06: rounded corner in the plane of the card beside it (lid rear-left)", "status": "photo"},
+   "front_film": "a white factory film on the lid's front edge comes off and is not part of the outline"
+  },
+  "base": {
+   "width": {"v": 354.65, "sd": 0.8, "src": "P03: outline in the card plane, silhouette 1.2 mm below the surface", "status": "photo"},
+   "depth": {"v": 245.27, "sd": 0.8, "src": "P03: outline in the card plane, silhouette 1.2 mm below the surface", "status": "photo"},
+   "r_plan_front": {"v": 4.07, "sd": 0.5, "src": "P07: rounded corner in the plane of the card beside it (base front-left)", "status": "photo"},
+   "r_plan_rear": {"v": 2.52, "sd": 1.0, "src": "P08: rounded corner in the plane of the card beside it (base rear-left)", "status": "photo"},
+   "rear_note": "In the base-up views, small parts of the lid's hinge end show beyond the base's rear edge. Against the rectangle fitted to the outline, the screw pairs of the base lean by 0.35 (rear), 0.11 (mid), -0.03 (front), 0.00 (front_inner) deg, growing towards the hinge (0.13 deg for the rear pair in P04). Features measured at both ends of the base are averaged, which cancels the lean."
+  }
+ },
+ "thickness": {
+  "closed_front": {"v": 13.9, "sd": 0.4, "status": "asus", "src": "maker's figure for the front, taken as without the feet. The thickness ratios measured in the low side view S52 agree."},
+  "closed_rear": {"v": 15.9, "sd": 0.4, "status": "asus", "src": "maker's figure for the rear, taken as without the feet. S52 agrees, as for the front."},
+  "lid": {"v": 5.9, "sd": 0.6, "status": "photo", "src": "S52 (6 deg above the side): metal shell 4.5 mm and black display edge 1.4 mm, scaled by the closed thickness. The views from 26 deg above (P09, P10) mix height and inset of each edge and serve only as a check."},
+  "base_rear": {"v": 10.0, "sd": 0.6, "status": "photo", "src": "closed rear 15.9 minus lid 5.9, gap 0 at the sides"},
+  "base_front": {"v": 7.6, "sd": 0.6, "status": "photo", "src": "closed front 13.9 minus lid 5.9 minus the gap of 0.4 at the front middle"},
+  "gap_front_middle": {"v": 0.4, "sd": 0.1, "status": "answer", "src": "user: at the front middle, 3 sheets start to rub and 5 go in hard (0.10 mm per sheet)"},
+  "gap_sides": {"v": 0.0, "sd": 0.05, "status": "answer", "src": "user: towards the sides no sheet passes"}
+ },
+ "profile": {
+  "r_top": {"v": 2.0, "sd": 0.7, "status": "photo", "src": "lid's top edge: offset between the start of the highlight and the silhouette in P09, P10 and S52"},
+  "r_bottom": {"v": 1.5, "sd": 0.7, "status": "photo", "src": "base's lower edge, S52 and the base corner close-ups"},
+  "display_edge_inset": {"v": 0.5, "sd": 0.5, "status": "photo", "src": "S52: the black display edge lies slightly inside the metal shell"},
+  "groove_height": {"v": 1.8, "sd": 0.6, "status": "photo", "src": "S52: dark band between the lid's metal and the base's top edge (display edge and gap)"}
+ },
+ "hinge": {
+  "axis_z": {"v": 3.0, "sd": 2.0, "status": "photo", "src": "P17-P19: circle through lid points at about 90, 135 and 180 deg, in the plane of the base's left face"},
+  "axis_y": {"v": 9.5, "sd": 1.5, "status": "photo", "src": "as axis_z"},
+  "lift_180_deg": {"v": 1.2, "sd": 0.5, "status": "photo", "src": "P19: the base's underside against the table at 180 deg, rear about 5 mm up. The user confirms that the base lifts."}
+ },
+ "feet": {
+  "height": {"v": 1.5, "sd": 0.7, "status": "assumed", "src": "height of the rubber feet below the underside. The photos show the feet from above and from 26 deg, where their height is not readable. The kit's step gauge reads it."}
+ },
+ "underside": {
+  "screw_rear": {
+   "x": {"v": 170.16, "sd": 0.6, "src": "P03: circle fits, mean of both sides, at +-x", "status": "photo"},
+   "z": {"v": 10.56, "sd": 0.5, "src": "P03: mean of both sides (left minus right 2.09 mm)", "status": "photo"}
+  },
+  "screw_mid": {
+   "x": {"v": 170.44, "sd": 0.6, "src": "P03: circle fits, mean of both sides, at +-x", "status": "photo"},
+   "z": {"v": 128.64, "sd": 0.5, "src": "P03: mean of both sides (left minus right 0.64 mm)", "status": "photo"}
+  },
+  "screw_front": {
+   "x": {"v": 170.41, "sd": 0.6, "src": "P03: circle fits, mean of both sides, at +-x", "status": "photo"},
+   "z": {"v": 238.54, "sd": 0.5, "src": "P03: mean of both sides (left minus right -0.17 mm)", "status": "photo"}
+  },
+  "screw_front_inner": {
+   "x": {"v": 104.99, "sd": 0.6, "src": "P03: circle fits, mean of both sides, at +-x", "status": "photo"},
+   "z": {"v": 238.29, "sd": 0.5, "src": "P03: mean of both sides (left minus right 0.01 mm)", "status": "photo"}
+  },
+  "hole_rear": {
+   "x": {"v": 9.13, "sd": 0.6, "src": "P03: circle fit", "status": "photo"},
+   "z": {"v": 8.56, "sd": 0.5, "src": "P03: circle fit", "status": "photo"},
+   "d": {"v": 4.72, "sd": 0.4, "src": "P03: circle fit", "status": "photo"}
+  },
+  "dot_mid": {
+   "x": {"v": -31.45, "sd": 0.6, "src": "P03: circle fit", "status": "photo"},
+   "z": {"v": 109.65, "sd": 0.5, "src": "P03: circle fit", "status": "photo"},
+   "d": {"v": 1.95, "sd": 0.4, "src": "P03: circle fit", "status": "photo"}
+  },
+  "foot_rear": {
+   "shape": "stadium",
+   "note": "outer edge of the recessed ring round the rubber bar",
+   "x_out": {"v": 159.26, "sd": 0.6, "src": "P03: mean of both sides (right 158.39, left -160.13)", "status": "photo"},
+   "z_rear": {"v": 11.49, "sd": 0.5, "src": "P03: mean of both sides (right 10.70, left 12.28)", "status": "photo"},
+   "z_front": {"v": 23.4, "sd": 0.5, "src": "P03: mean of both sides (right 22.34, left 24.45)", "status": "photo"}
+  },
+  "feet_front": {
+   "shape": "stadium",
+   "note": "outer edge of the recessed ring round each rubber foot",
+   "x_in": {"v": 122.68, "sd": 0.6, "src": "P03: mean of both sides (right 122.21, left -123.15)", "status": "photo"},
+   "x_out": {"v": 160.04, "sd": 0.6, "src": "P03: mean of both sides (right 159.90, left -160.18)", "status": "photo"},
+   "z_rear": {"v": 213.77, "sd": 0.5, "src": "P03: mean of both sides (right 213.67, left 213.86)", "status": "photo"},
+   "z_front": {"v": 224.55, "sd": 0.5, "src": "P03: mean of both sides (right 224.34, left 224.76)", "status": "photo"}
+  },
+  "grilles": {
+   "shape": "rect",
+   "note": "extent of the perforation",
+   "x_in": {"v": 150.55, "sd": 0.6, "src": "P03: mean of both sides (right 150.54, left -150.56)", "status": "photo"},
+   "x_out": {"v": 165.18, "sd": 0.6, "src": "P03: mean of both sides (right 165.36, left -165.00)", "status": "photo"},
+   "z_rear": {"v": 172.21, "sd": 0.5, "src": "P03: mean of both sides (right 171.94, left 172.47)", "status": "photo"},
+   "z_front": {"v": 208.7, "sd": 0.5, "src": "P03: mean of both sides (right 208.49, left 208.91)", "status": "photo"}
+  },
+  "knuckles": {
+   "shape": "rect",
+   "note": "hinge knuckles set into the rear edge, from the rear outline forwards",
+   "x_in": {"v": 143.85, "sd": 0.6, "src": "P03: mean of both sides (right 143.31, left -144.40)", "status": "photo"},
+   "x_out": {"v": 157.08, "sd": 0.6, "src": "P03: mean of both sides (right 156.33, left -157.83)", "status": "photo"},
+   "z_front": {"v": 7.96, "sd": 0.5, "src": "P03: mean of both sides (right 7.00, left 8.91)", "status": "photo"}
+  },
+  "front_band": {
+   "shape": "band",
+   "note": "dark band along the front, from the edge of the flat underside to the front outline",
+   "x_out": {"v": 162.11, "sd": 0.6, "src": "P03: mean of both sides (right 162.29, left -161.93)", "status": "photo"},
+   "z_rear": {"v": 233.01, "sd": 0.5, "src": "P03: mean of both sides (right 232.83, left 233.18)", "status": "photo"}
+  },
+  "pad_mid": {
+   "shape": "stadium",
+   "x_left": {"v": -7.11, "sd": 0.6, "src": "P03: pick", "status": "photo"},
+   "x_right": {"v": 4.83, "sd": 0.6, "src": "P03: pick", "status": "photo"},
+   "z_rear": {"v": 117.69, "sd": 0.5, "src": "P03: pick", "status": "photo"},
+   "z_front": {"v": 122.85, "sd": 0.5, "src": "P03: pick", "status": "photo"}
+  },
+  "intake_row_1": {
+   "slots": 95,
+   "groups": 19,
+   "slots_per_group": 5,
+   "pitch": {"v": 2.87, "sd": 0.05, "src": "P03: centres of every slot along the row", "status": "photo"},
+   "group_gap": {"v": 5.34, "sd": 0.1, "src": "P03: spacing across the gaps between groups", "status": "photo"},
+   "x_outer": {"v": 157.02, "sd": 0.6, "src": "P03: centres of the outermost slots, mean of both sides", "status": "photo"},
+   "width": {"v": 0.92, "sd": 0.2, "src": "P03: width at half depth of the profile", "status": "photo"},
+   "z_rear": {"v": 28.37, "sd": 0.5, "src": "P03: slot ends, mean of both sides", "status": "photo"},
+   "z_front": {"v": 48.27, "sd": 0.5, "src": "P03: slot ends, mean of both sides", "status": "photo"}
+  },
+  "intake_row_2": {
+   "slots": 95,
+   "groups": 19,
+   "slots_per_group": 5,
+   "pitch": {"v": 2.87, "sd": 0.05, "src": "P03: centres of every slot along the row", "status": "photo"},
+   "group_gap": {"v": 5.35, "sd": 0.1, "src": "P03: spacing across the gaps between groups", "status": "photo"},
+   "x_outer": {"v": 157.05, "sd": 0.6, "src": "P03: centres of the outermost slots, mean of both sides", "status": "photo"},
+   "width": {"v": 0.93, "sd": 0.2, "src": "P03: width at half depth of the profile", "status": "photo"},
+   "z_rear": {"v": 52.63, "sd": 0.5, "src": "P03: slot ends, mean of both sides", "status": "photo"},
+   "z_front": {"v": 72.45, "sd": 0.5, "src": "P03: slot ends, mean of both sides", "status": "photo"}
+  }
+ },
+ "openings": {
+  "y_centre": {"v": 4.8, "sd": 1.5, "status": "assumed", "src": "centre of the flat band of the side (between the rounded edges). The side views fix each opening along the side and its height, and leave its height above the underside open: the kit's base frame carries ticks to measure it."},
+  "hdmi": {
+   "face": "left",
+   "z_rear": {"v": 25.59, "sd": 0.8, "src": "P09: oblique side view, focal length x1.04", "status": "photo"},
+   "z_front": {"v": 40.37, "sd": 0.8, "src": "P09: as z_rear", "status": "photo"},
+   "height": {"v": 4.64, "sd": 0.5, "src": "P09: height of the opening on the side face", "status": "photo"}
+  },
+  "usb_c_1": {
+   "face": "left",
+   "z_rear": {"v": 48.69, "sd": 0.8, "src": "P09: oblique side view, focal length x1.04", "status": "photo"},
+   "z_front": {"v": 57.89, "sd": 0.8, "src": "P09: as z_rear", "status": "photo"},
+   "height": {"v": 2.81, "sd": 0.5, "src": "P09: height of the opening on the side face", "status": "photo"}
+  },
+  "usb_c_2": {
+   "face": "left",
+   "z_rear": {"v": 63.52, "sd": 0.8, "src": "P09: oblique side view, focal length x1.04", "status": "photo"},
+   "z_front": {"v": 72.13, "sd": 0.8, "src": "P09: as z_rear", "status": "photo"},
+   "height": {"v": 2.81, "sd": 0.5, "src": "P09: height of the opening on the side face", "status": "photo"}
+  },
+  "microsd": {
+   "face": "left",
+   "z_rear": {"v": 82.04, "sd": 0.8, "src": "P09: oblique side view, focal length x1.04", "status": "photo"},
+   "z_front": {"v": 94.18, "sd": 0.8, "src": "P09: as z_rear", "status": "photo"},
+   "height": {"v": 2.11, "sd": 0.5, "src": "P09: height of the opening on the side face", "status": "photo"}
+  },
+  "audio": {
+   "face": "left",
+   "z_rear": {"v": 101.3, "sd": 0.8, "src": "P09: oblique side view, focal length x1.04", "status": "photo"},
+   "z_front": {"v": 106.33, "sd": 0.8, "src": "P09: as z_rear", "status": "photo"},
+   "height": {"v": 5.92, "sd": 0.5, "src": "P09: height of the opening on the side face", "status": "photo"}
+  },
+  "usb_a_2": {
+   "face": "right",
+   "z_rear": {"v": 23.53, "sd": 0.8, "src": "P10: oblique side view, focal length x1.04", "status": "photo"},
+   "z_front": {"v": 37.11, "sd": 0.8, "src": "P10: as z_rear", "status": "photo"},
+   "height": {"v": 5.67, "sd": 0.5, "src": "P10: height of the opening on the side face", "status": "photo"}
+  },
+  "usb_a_1": {
+   "face": "right",
+   "z_rear": {"v": 44.12, "sd": 0.8, "src": "P10: oblique side view, focal length x1.04", "status": "photo"},
+   "z_front": {"v": 57.49, "sd": 0.8, "src": "P10: as z_rear", "status": "photo"},
+   "height": {"v": 5.65, "sd": 0.5, "src": "P10: height of the opening on the side face", "status": "photo"}
+  },
+  "led_power": {
+   "face": "right",
+   "z_rear": {"v": 61.97, "sd": 0.8, "src": "P10: oblique side view, focal length x1.04", "status": "photo"},
+   "z_front": {"v": 63.18, "sd": 0.8, "src": "P10: as z_rear", "status": "photo"},
+   "height": {"v": 1.52, "sd": 0.5, "src": "P10: height of the opening on the side face", "status": "photo"}
+  },
+  "led_battery": {
+   "face": "right",
+   "z_rear": {"v": 69.38, "sd": 0.8, "src": "P10: oblique side view, focal length x1.04", "status": "photo"},
+   "z_front": {"v": 70.57, "sd": 0.8, "src": "P10: as z_rear", "status": "photo"},
+   "height": {"v": 1.52, "sd": 0.5, "src": "P10: height of the opening on the side face", "status": "photo"}
+  }
+ },
+ "camera": {
+  "f_main_px": {"v": 2795.69, "sd": 0.0, "src": "EXIF: 24 mm equivalent, 4032 x 3024 frame", "status": "photo"},
+  "f_scale_oblique": {"v": 1.04, "sd": 0.02, "src": "Close, oblique views fit best with the focal length 4 % longer than the EXIF value (focus breathing): rectangle fits of P09 and P10 improve up to x1.04-1.06, and the card of S53 alone gives x1.079 at 311 mm. The top views move by less than 0.05 mm over that range.", "status": "photo"}
+ },
+ "answers": {"gap": "at the front middle 3 sheets start to rub and 5 go in hard. Towards the sides no sheet passes.", "lay_flat": "the rear of the base lifts when the lid opens to 180 deg", "screws": "all flush or sunk", "front_strip": "the white strip on the lid's front edge is factory film and comes off", "label": "S5506WA, silver"},
+ "maker": {"width": 353.6, "depth": 246.9, "thickness_front": 13.9, "thickness_rear": 15.9, "mass_kg": 1.5, "hinge": "180 deg lay-flat"},
+ "open_points": [
+  "Port heights above the underside: assumed centred in the side's flat band (y_centre).",
+  "Base rear: the hinge end of the lid forms part of the rear outline in the base-up views, and the base rear corner radius is uncertain (sd 1 mm).",
+  "Lid edge profile and the groove between lid and base: from one low side view (S52). The profile templates and clip samples of the kit settle them.",
+  "Hinge axis (sd 1.5-2 mm) and the base lift at 180 deg: the rear corner pieces of the kit test the sweep.",
+  "Height of the rubber feet below the underside: assumed (feet.height). The kit's step gauge reads it.",
+  "Width and depth of lid and base to about 0.5-0.8 mm: the ring and the frame of the kit read them to about 0.1 mm."
+ ]
+}

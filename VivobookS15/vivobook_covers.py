@@ -18,8 +18,8 @@
 #     feet, windows with ticks round the side openings, and one grip tab per side that reaches GRIP past
 #     the base's side, as the bottom cover's walls will;
 #   * the gauge plate: tapered slot gauges for the thicknesses, a wedge for the height of the feet, radius
-#     leaves, five profile templates for the depth of the lid's metal edge, six clip samples, and the
-#     rear-left corner of each cover for the hinge test.
+#     leaves, nine profile templates for the depth of the lid's metal edge, a pair of clip samples for each
+#     template, and the rear-left corner of each cover for the hinge test.
 # The final stage (the covers) follows the kit's readings.
 #
 # Frames
@@ -50,7 +50,8 @@ TAB_LEN         = 40.0   # frame: length of each grip tab
 TAB_SLIT        = 1.0    # frame: slit either side of a tab
 TAB_Z           = 170.0  # frame: z of the tabs' centre
 # gauge plate
-PLATE_BED       = 250.0  # the gauge plate fits a bed of this size, mm square
+PLATE_BED       = (250.0, 210.0)   # the gauge plate fits a bed of this size (X, Y), mm
+PLATE_MARGIN    = 5.0    # free band round the pieces of the gauge plate, for the skirt
 GAUGE_T         = 5.0    # slot gauges: thickness (along the laptop's edge in use)
 GAUGE_ARM       = 9.0    # slot gauges: width of each jaw
 GAUGE_TAPER     = 1 / 15 # slot gauges: change of the slot's width per mm along it
@@ -64,10 +65,11 @@ LEAF_T          = 6.0    # radius leaves: thickness (vertical in use)
 LEAF_ARM        = 5.0    # radius leaves: width of the two arms round the corner
 TEMPLATE_T      = 2.0    # profile templates: thickness
 TEMPLATE_STEP   = 0.25   # profile templates: depth of the lid's metal edge in these steps
+TEMPLATE_DEPTHS = tuple(TEMPLATE_STEP * (k - 4) for k in range(9))   # T1-T9: depth of the metal edge, from the model's
 TOOTH           = 0.40   # profile templates: the tooth reaches this far under the lid's metal edge
 SAMPLE_LEN      = 40.0   # clip samples: length along the lid's side
 CLIP_REACH      = (0.25, 0.40)          # clip samples: reach of the clip inside the lid's side face
-CLIP_DEPTHS     = (-0.25, 0.0, 0.25)    # clip samples: depth of the metal edge, against the model's
+CLIP_DEPTHS     = TEMPLATE_DEPTHS       # clip samples: one per template and reach, CLIP_GAP below its depth
 # top cover (clip samples and the top corner piece)
 TOP_CLEAR       = 0.40   # gap between the lid's side and the top cover's wall
 TOP_WALL        = 1.00   # wall thickness
@@ -752,27 +754,65 @@ def bottom_corner(D, F):
                 'clear': c, 'x_end': round(x_end, 2)}
 
 
+def skyline(sizes, W, H):
+    """Bottom-left skyline packing of the rectangles sizes = [(w, h)], in their order and PLATE_GAP apart, within
+    W x H: each one goes where its top stays lowest, then leftmost. Returns the lower-left corners, or None."""
+    sky, pos = [[0.0, W + PLATE_GAP, 0.0]], []      # segments [x, width, height of the pieces below, gap included]
+    for w, h in sizes:
+        best = None
+        for i, (x, _, _) in enumerate(sky):
+            if x + w > W:
+                break
+            y, j, rest = 0.0, i, w + PLATE_GAP          # the piece and the gap on its right
+            while rest > 1e-6 and j < len(sky):
+                y, rest, j = max(y, sky[j][2]), rest - sky[j][1], j + 1
+            if y + h <= H and (best is None or (y + h, x) < best[0]):
+                best = ((y + h, x), x, y)
+        if best is None:
+            return None
+        _, x, y = best
+        pos.append((x, y))
+        x1 = x + w + PLATE_GAP
+        new = [[a, b, c] for a, b, c in sky if a + b <= x or a >= x1]
+        new += [[a, x - a, c] for a, b, c in sky if a < x < a + b]
+        new += [[x1, a + b - x1, c] for a, b, c in sky if a < x1 < a + b]
+        new.append([x, x1 - x, y + h + PLATE_GAP])
+        sky = []
+        for seg in sorted(new):
+            if sky and abs(sky[-1][2] - seg[2]) < 1e-9:
+                sky[-1][1] += seg[1]
+            else:
+                sky.append(seg)
+    return pos
+
+
 def layout(items):
-    """Shelf packing on a PLATE_BED square: items = [(object in print orientation, info)], tallest first.
-    Returns one object with every piece as its own shell, and the info with each piece's place."""
-    rows, x, y, row_h = [], -PLATE_BED / 2, -PLATE_BED / 2, 0.0
+    """Skyline packing of items = [(object in print orientation, info)], tallest first, on PLATE_BED with
+    PLATE_MARGIN free round the pieces. Of the packings 1 mm apart in width, the one with the smallest area wins.
+    Returns one object with every piece as its own shell, centred on the origin, and the info with each piece's
+    place."""
     order = sorted(items, key=lambda it: -(bbox(it[0])[1][1] - bbox(it[0])[0][1]))
+    boxes = [bbox(ob) for ob, _ in order]
+    sizes = [(hi[0] - lo[0], hi[1] - lo[1]) for lo, hi in boxes]
+    W0, H0 = PLATE_BED[0] - 2 * PLATE_MARGIN, PLATE_BED[1] - 2 * PLATE_MARGIN
+    best = None
+    for W in np.arange(W0, W0 / 2, -1.0):
+        pos = skyline(sizes, W, H0)
+        if pos is not None:
+            ext = (max(x + w for (x, _), (w, _) in zip(pos, sizes)), max(y + h for (_, y), (_, h) in zip(pos, sizes)))
+            if best is None or ext[0] * ext[1] < best[0][0] * best[0][1] - 1e-6:
+                best = (ext, pos)
+    if best is None:
+        raise ValueError('the gauge plate does not fit a bed of %g x %g mm' % PLATE_BED)
+    (ex, ey), pos = best
     Vs, Fs, n0 = [], [], 0
-    for ob, info in order:
-        lo, hi = bbox(ob)
-        w, h = hi[0] - lo[0], hi[1] - lo[1]
-        if x + w > PLATE_BED / 2:
-            x, y, row_h = -PLATE_BED / 2, y + row_h + PLATE_GAP, 0.0
-        if y + h > PLATE_BED / 2:
-            raise ValueError('the gauge plate does not fit %.0f mm' % PLATE_BED)
-        off = np.array([x - lo[0], y - lo[1], -lo[2]])
+    for (ob, info), (lo, hi), (x, y), (w, h) in zip(order, boxes, pos, sizes):
+        x, y = x - ex / 2, y - ey / 2
         V, Fc = hc.mesh_arrays(ob.data)
-        Vs.append(V + off)
+        Vs.append(V + np.array([x - lo[0], y - lo[1], -lo[2]]))
         Fs.append(Fc + n0)
         n0 += len(V)
         info['place_mm'] = [round(x, 1), round(y, 1), round(w, 1), round(h, 1)]
-        x += w + PLATE_GAP
-        row_h = max(row_h, h)
         fc.remove(ob)
     plate = hc.new_object('kit_gauge_plate', np.vstack(Vs), np.vstack(Fs))
     hc.outward_normals(plate.data)
@@ -883,7 +923,7 @@ def build_plate(D, F, model, checks):
     items.append(feet_wedge())
     items += [radius_leaf(r) for r in RADII]
     b = D['T_lid'] - D['display_h']
-    items += [profile_template(k + 1, b + (k - 2) * TEMPLATE_STEP) for k in range(5)]
+    items += [profile_template(k + 1, b + d) for k, d in enumerate(TEMPLATE_DEPTHS)]
     k = 0
     for reach in CLIP_REACH:
         for depth in CLIP_DEPTHS:
@@ -905,8 +945,8 @@ def build_plate(D, F, model, checks):
     Xs = (w1 - tc_) / GAUGE_TAPER + 1.5
     flip = ((-1, 0, 0), (0, 1, 0), (0, 0, -1))
     keep['gauge'] = (items[0][0].data.copy(), use_matrix(flip, (-D['Wb'] / 2 + Xs, tc_ / 2, zg + GAUGE_T / 2)))
-    t3 = [it for it in items if it[1]['piece'] == 'template_3'][0][0]
-    keep['template'] = (t3.data.copy(), use_matrix(flip, (-D['Wl'] / 2, deck(zt) + vm.LID_GAP + D['T_lid'],
+    tm = [it for it in items if it[1]['piece'] == 'template_%d' % (TEMPLATE_DEPTHS.index(0.0) + 1)][0][0]
+    keep['template'] = (tm.data.copy(), use_matrix(flip, (-D['Wl'] / 2, deck(zt) + vm.LID_GAP + D['T_lid'],
                                                           zt + TEMPLATE_T / 2)))
     t0_, t1_, L_, Wd_ = WEDGE
     Xw = (D['feet_h'] - t0_) / ((t1_ - t0_) / L_) + 2.0
@@ -1037,6 +1077,8 @@ def render_kit(D, meshes, outdir, samples, res):
     zu = D['closed_rear'] + 2.0                       # height of the base's underside, laptop upside down
     pv = np.array([v.co[:] for v in m['plate'].vertices])
     pc = 0.5 * (pv.min(0) + pv.max(0))
+    ps = pv.max(0) - pv.min(0)
+    pw = 1.08 * max(ps[0], ps[1] * res[0] / res[1])  # view width that holds the whole plate
     laptop = [(m['lid'], (0, 0, 0), 'laptop'), (m['base'], (0, 0, 0), 'laptop')]
     laptop_u = [(m['lid_u'], (0, 0, 0), 'laptop'), (m['base_u'], (0, 0, 0), 'laptop')]
     shots = [
@@ -1048,7 +1090,7 @@ def render_kit(D, meshes, outdir, samples, res):
          (-W / 2, -Dh + 75.0, zu - 5.0), (-1.0, -0.45, 0.45), 120.0),
         ('kit_frame_tab', [(m['frame_u'], (0, 0, 0), 'petg')] + laptop_u,
          (W / 2, -Dh + TAB_Z, zu - 4.0), (1.0, -0.35, 0.3), 75.0),
-        ('kit_plate', [(m['plate'], (0, 0, 0), 'petg')], (pc[0], pc[1], 0.0), (0.0, -0.12, 1.0), 285.0),
+        ('kit_plate', [(m['plate'], (0, 0, 0), 'petg')], (pc[0], pc[1], 0.0), (0.0, -0.12, 1.0), pw),
         ('kit_in_use', [(m['gauge'], (0, 0, 0), 'petg'), (m['template'], (0, 0, 0), 'petg'),
                         (m['wedge'], (0, 0, 0), 'petg')] + laptop,
          (-W / 2, Dh - 125.0, 5.0), (-1.0, -0.55, 0.5), 130.0),
@@ -1125,7 +1167,7 @@ def write_report(path, D, F, st_ring, st_frame, finfo, infos, sizes, checks):
                                        'window and of y behind it, longer every 5 mm',
                   'grip_tabs': {'z': [TAB_Z - TAB_LEN / 2, TAB_Z + TAB_LEN / 2], 'top_y': round(finfo['tab_top_y'], 3),
                                 'reach_past_side': GRIP}},
-        'plate': {'bed': PLATE_BED, 'pieces': infos},
+        'plate': {'bed': list(PLATE_BED), 'margin': PLATE_MARGIN, 'pieces': infos},
         'checks': checks,
     }
     with open(path, 'w') as f:
@@ -1191,7 +1233,11 @@ def main():
         sizes[stem] = {'stl': 'stls/%s.stl' % stem, 'size_mm': [round(s, 2) for s in r['size_mm']],
                        'mass_g_petg': round(r['mass_g_petg'], 1), 'orientation': what}
     rs, fs, ps = sizes['kit_lid_ring']['size_mm'], sizes['kit_base_frame']['size_mm'], sizes['kit_gauge_plate']['size_mm']
-    check(checks, 'gauge plate fits a %.0f mm square bed (larger side)' % PLATE_BED, max(ps[0], ps[1]), 0.0, PLATE_BED)
+    bx, by = PLATE_BED[0] - 2 * PLATE_MARGIN, PLATE_BED[1] - 2 * PLATE_MARGIN
+    check(checks, 'gauge plate: width, %g mm clear of the sides of a %g x %g mm bed' % (PLATE_MARGIN, *PLATE_BED),
+          ps[0], 0.0, bx)
+    check(checks, 'gauge plate: depth, %g mm clear of the front and back of the same bed' % PLATE_MARGIN,
+          ps[1], 0.0, by)
     bed = (max(rs[0], fs[0]), max(rs[1], fs[1]))
     sizes['bed_needed_for_ring_and_frame'] = [round(bed[0], 1), round(bed[1], 1)]
     write_report(os.path.join(HERE, 'kit_report.json'), D, F, st_ring, st_frame, finfo, infos, sizes, checks)

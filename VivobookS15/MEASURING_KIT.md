@@ -1,6 +1,6 @@
 # Measuring kit for the Vivobook S 15 covers
 
-The photos of [MEASURING.md](MEASURING.md) give the outline of the laptop to about 0.5 mm and its thicknesses to about 0.3 mm. The measuring kit of the first print order measures both to about 0.1 mm before the covers are printed. A lid ring and a base frame, 1.0 mm loose on every side, measure the outline in strips of paper counted at numbered stations. The 31 pieces of a gauge plate measure the thicknesses, the radii of the corners and edges, the height of the feet, and the edge of the lid where the top cover's clips will hook. Two corner pieces, one from each cover, test the hinge as the lid opens to 180°. Printed on the printer and in the PETG planned for the covers, the ring and the frame measure the laptop in the scale of the print service.
+The photos of [MEASURING.md](MEASURING.md) give the outline of the laptop to about 0.5 mm and its thicknesses to about 0.3 mm. The measuring kit of the first print order measures both to about 0.1 mm before the covers are printed. A lid ring and a base frame, 1.0 mm loose on every side, measure the outline in strips of paper counted at numbered stations. The 47 pieces of a gauge plate measure the thicknesses, the radii of the corners and edges, the height of the feet, and the edge of the lid where the top cover's clips will hook. Two corner pieces, one from each cover, test the hinge as the lid opens to 180°. Printed on the printer and in the PETG planned for the covers, the ring and the frame measure the laptop in the scale of the print service.
 
 [`vivobook_covers.py`](vivobook_covers.py) builds every piece from the laptop model of [`vivobook_model.py`](vivobook_model.py) and checks each clearance and graduation against the model. [`kit_report.json`](kit_report.json) lists the position of every station with its gap on the model, the holes and windows of the frame, the graduations of every gauge, and the results of the checks.
 
@@ -14,19 +14,20 @@ The photos of [MEASURING.md](MEASURING.md) give the outline of the laptop to abo
 |---|---|---|---|---|
 | lid ring | [`stls/kit_lid_ring.stl`](stls/kit_lid_ring.stl) | 358.4 × 248.6 × 5.2 | 27 g | rim down, wall up |
 | base frame | [`stls/kit_base_frame.stl`](stls/kit_base_frame.stl) | 359.5 × 249.3 × 14.0 | 55 g | floor down, walls up |
-| gauge plate, 31 pieces | [`stls/kit_gauge_plate.stl`](stls/kit_gauge_plate.stl) | 244.0 × 164.6 × 12.0 | 60 g | each piece flat |
+| gauge plate, 47 pieces | [`stls/kit_gauge_plate.stl`](stls/kit_gauge_plate.stl) | 235.9 × 197.7 × 12.0 | 71 g | each piece flat |
 
-The ring and the frame need a bed larger than about 370 × 260 mm, brim included, like the covers. The gauge plate fits a bed of 250 × 250 mm. Send the three files to the print service with these notes:
+The ring and the frame need a bed larger than about 370 × 260 mm, brim included, like the covers. The gauge plate fits a bed of 250 × 210 mm, with 5 mm free round its pieces for a skirt. Send the three files to the print service with these notes:
 
 - PETG, on the printer, filament, and build plate planned for the covers, so that the kit shrinks as the covers will.
 - Printed as the STL is oriented, with no supports, no scaling, and no shrinkage compensation.
+- A 0.4 mm nozzle for every job. Large printers often carry a nozzle of 0.6 mm or more, too coarse for the ticks of about 0.5 mm, the engraved numbers, and the 0.4 mm teeth of the templates.
 - Layer height 0.12 mm, which places the clips of the samples within ±0.06 mm of their design height. The ring and the frame also print at 0.20 mm.
 - 2 perimeters with the Arachne wall generator, 100 % infill, and elephant-foot compensation of about 0.10 mm.
 - Brim ears at the corners of the ring and the frame.
 
 ## What you need
 
-- the ring, the frame, and the 31 loose pieces of the gauge plate
+- the ring, the frame, and the 47 loose pieces of the gauge plate
 - about 50 strips of the white printer paper of the photos, 10 mm wide and 80 mm long
 - masking tape, the soft cloth, a sheet of paper, and the desk lamp
 - the phone and the ruler
@@ -99,7 +100,7 @@ Count strips at each station as on the ring, with the frame pushed away from the
 
 <img src="snapshot/closeup_kit_plate.png" width="760">
 
-*The 31 pieces of the gauge plate as printed, each lying flat: the six clip samples and the feet wedge at the top, the profile templates T1–T5, 14 radius leaves, the slot gauges B, L, and C, and the corner pieces TOP (bottom left) and BOTTOM (bottom middle). The names of the clip samples and of the corner pieces are engraved on the faces against the bed.*
+*The 47 pieces of the gauge plate as printed, each lying flat: the 18 clip samples and the feet wedge at the top, the profile templates T1–T9 and the 14 radius leaves in the middle, round the slot gauge L, and along the bottom edge the corner pieces TOP (left) and BOTTOM (middle) and the slot gauges B and C (right). The names of the clip samples and of the corner pieces are engraved on the faces against the bed.*
 
 ### Slot gauges C, L, and B
 
@@ -124,34 +125,37 @@ Each of the 14 leaves has a concave quarter circle at its inner corner, with rad
 - **Corners in plan.** Lay the leaf flat on the table and push the leaf into the corner, at all four corners of the base and of the lid. For the base, the laptop stands on its feet. For the lid, the closed laptop lies upside down on the sheet of paper.
 - **Edges.** Hold the leaf upright and square to the edge, at the front and at the middle of the left side: the edge of the lid's back with the lid open at 90°, the top edge of the base with the lid open, and the bottom edge of the base with the closed laptop upside down.
 
-### Profile templates T1–T5
+### Profile templates T1–T9
 
-On the model, the lid's back panel ends 4.50 mm below the lid's top, where the frame of the screen starts, set in by about 0.5 mm. The clips of the top cover hook under this panel edge. Each template has a lip that rests on the lid's top, a face along the lid's side, and a tooth 0.4 mm deep, with its top face 4.00 mm (T1), 4.25, 4.50, 4.75, or 5.00 mm (T5) below the lip, as engraved.
+On the model, the lid's back panel ends 4.50 mm below the lid's top, where the frame of the screen starts, set in by about 0.5 mm. The clips of the top cover hook under this panel edge. Each template has a lip that rests on the lid's top, a face along the lid's side, and a tooth 0.4 mm deep. The top face of the tooth lies 3.50 mm (T1) to 5.50 mm (T9) below the lip, in steps of 0.25 mm, as engraved, with T5 at the model's 4.50 mm.
 
 With the laptop closed, hook the tooth under the panel edge and turn the template until the lip lies on the lid's top. Start with T1 and go up: the first template whose lip lies flat, with its face against the side, gives the depth of the panel edge. Hold that template against the lamp and note the light above its tooth: none, a thin line, or a clear gap. Try the templates at the middle of the front and at the middle of each side.
 
-### Clip samples S1–S6
+### Clip samples S1–S18
 
-Each sample is a 40 mm section of the top cover's edge: the 1.0 mm plate on the lid's back, the wall 0.4 mm outside the lid's side, and a clip under the panel edge. The samples differ in the reach of the clip under the edge and in its depth below the lid's top. On the model, S2 leaves a gap of 0.10 mm between the panel edge and its clip.
+Each sample is a 40 mm section of the top cover's edge: the 1.0 mm plate on the lid's back, the wall 0.4 mm outside the lid's side, and a clip under the panel edge. Each template has a pair of samples, with the clip's top face 0.10 mm deeper than the template's tooth, and a reach under the panel edge of 0.25 mm (S1–S9) or 0.40 mm (S10–S18). On the model, S5 and S14 leave a gap of 0.10 mm between the panel edge and the clip.
 
-| sample | reach under the edge (mm) | top of the clip below the lid's top (mm) |
-|---|---|---|
-| S1 | 0.25 | 4.35 |
-| S2 | 0.25 | 4.60 |
-| S3 | 0.25 | 4.85 |
-| S4 | 0.40 | 4.35 |
-| S5 | 0.40 | 4.60 |
-| S6 | 0.40 | 4.85 |
+| template | panel edge below the lid's top (mm) | top of the clip below the lid's top (mm) | clip reaching 0.25 mm | clip reaching 0.40 mm |
+|---|---|---|---|---|
+| T1 | 3.50 | 3.60 | S1 | S10 |
+| T2 | 3.75 | 3.85 | S2 | S11 |
+| T3 | 4.00 | 4.10 | S3 | S12 |
+| T4 | 4.25 | 4.35 | S4 | S13 |
+| T5 | 4.50 | 4.60 | S5 | S14 |
+| T6 | 4.75 | 4.85 | S6 | S15 |
+| T7 | 5.00 | 5.10 | S7 | S16 |
+| T8 | 5.25 | 5.35 | S8 | S17 |
+| T9 | 5.50 | 5.60 | S9 | S18 |
 
-Open the lid, and press a sample onto the middle of the lid's left side, plate on the lid's back, until the clip snaps under the panel edge. Note whether the sample snaps on, and its play on the lid: none, slight, or loose. Close the lid, and note whether the lid closes fully, with no gap beside the sample. Repeat on the front edge, 8 cm from the left corner, then with the other samples. The best sample holds without play and lets the lid close.
+After the templates, try four samples. Start with the pair of the template that seated first, then try the pair one row up the table, with clips 0.25 mm higher. After T5, for instance, try S5 and S14, then S4 and S13, and after T1 only S1 and S10. Open the lid, and press a sample onto the middle of the lid's left side, plate on the lid's back, until the clip snaps under the panel edge. Note whether the sample snaps on, and its play on the lid: none, slight, or loose. Close the lid, and note whether the lid closes fully, with no gap beside the sample. Repeat on the front edge, 8 cm from the left corner. The best sample holds without play and lets the lid close.
 
 <img src="snapshot/closeup_kit_in_use.png" width="760">
 
-*Three gauges on the left side of the closed laptop model: the slot gauge C on the edge, the profile template T3 with its tooth under the panel edge of the lid, and the feet wedge under the side.*
+*Three gauges on the left side of the closed laptop model: the slot gauge C on the edge, the profile template T5 with its tooth under the panel edge of the lid, and the feet wedge under the side.*
 
 ### Corner pieces TOP and BOTTOM
 
-TOP is the rear-left corner of the top cover, about 70 mm square, with the clip of S2 along the left side and a stop 2.5 mm deep round the rear corner. BOTTOM is the rear-left corner of the bottom cover, with a floor 0.15 mm below the underside, a side wall leaning in to grip the base's side by 0.35 mm, and openings round the rear foot and the ports within its length. The names are engraved on the outer faces.
+TOP is the rear-left corner of the top cover, about 70 mm square, with the clip of S5 along the left side and a stop 2.5 mm deep round the rear corner. BOTTOM is the rear-left corner of the bottom cover, with a floor 0.15 mm below the underside, a side wall leaning in to grip the base's side by 0.35 mm, and openings round the rear foot and the ports within its length. The names are engraved on the outer faces.
 
 With the laptop closed on its feet, press TOP onto the lid's rear-left corner until the clip snaps on, and press BOTTOM onto the base's rear-left corner from below until the wall grips the side. Open the lid slowly to 180° and close the lid again, watching the corner from the left. Note any contact between the two pieces, or between a piece and the table, with the angle where the contact starts, whether each piece stays on, and whether the rear of the base lifts at 180° as without the pieces. Then plug a cable into the HDMI port, and note whether the plug goes in fully.
 
@@ -192,7 +196,11 @@ leaves, corners: lid FL __ FR __ RL __ RR __   base FL __ FR __ RL __ RR __
 leaves, edges (front, left side): lid back __ __  base top __ __  base bottom __ __
 templates, first that seats and the light above its tooth:
          front __  left side __  right side __
-clips S1-S6, on the left side and on the front: snaps on, play, lid closes
+clip samples, on the left side and on the front: snaps on, play, lid closes
+  S__   left __ __ __   front __ __ __
+  S__   left __ __ __   front __ __ __
+  S__   left __ __ __   front __ __ __
+  S__   left __ __ __   front __ __ __
 corner pieces: contact and its angle, pieces stay on, base lifts at 180°, HDMI plug
 ```
 
